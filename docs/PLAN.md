@@ -76,7 +76,7 @@ mini-projet/
 │     ├─ java/spring/stages/
 │     │  ├─ GestionStagesApplication, WebMVCConfig
 │     │  ├─ DonneesInitiales   roles and first admin account
-│     │  ├─ security/          SecurityConfig, JwtUtil, JwtTokenFilter
+│     │  ├─ security/          SecurityConfig, JwtUtil, JwtTokenFilter, ErreurJson
 │     │  ├─ model/             entities
 │     │  ├─ repository/        EtudiantRepository, StageRepository...
 │     │  ├─ service/           IStageService, StageServiceImpl...
@@ -181,6 +181,7 @@ nginx returns `index.html` for unknown paths, so refreshing an Angular page such
 |---|---|
 | `LoginDTO` | username, password |
 | `TokenDTO` | token, username, role |
+| `ErreurDTO` | status, message |
 | `EtudiantDTO` | id, nom, prenom, email, username, password, enseignantId, enseignantNom, stageId |
 | `EnseignantDTO` | id, nom, prenom, email, username, password |
 | `EntrepriseDTO` | id, nom, adresse, email, telephone |
@@ -208,7 +209,7 @@ Two configurations in `SecurityConfig`. Spring uses the first one that matches t
 
 - Both use the same `users` table, roles and `BCryptPasswordEncoder`. Each controller has one `@Secured` role.
 - CORS allows only `http://localhost:4200`, and only on `/api/**`.
-- Limits for the report: CSRF is disabled (this affects the Thymeleaf part, where the browser sends the cookie automatically); the JWT is kept in `sessionStorage`, readable by a malicious script.
+- Limits for the report: CSRF is disabled (this affects the Thymeleaf part, where the browser sends the cookie automatically); the JWT is kept in `sessionStorage`, readable by a malicious script; a token stays valid for up to 1 hour even if the account is disabled or deleted.
 
 **JWT code reused from the teacher's repositories** (reference only, never run)
 
