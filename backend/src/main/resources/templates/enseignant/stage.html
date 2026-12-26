@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Stage</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <h3 class="mb-3" th:text="${stage.sujet}"></h3>
+    <div class="card mb-4">
+        <div class="card-header">Informations</div>
+        <dl class="card-body row mb-0">
+            <dt class="col-sm-3">Étudiant</dt>
+            <dd class="col-sm-9" th:text="${stage.etudiant.prenom + ' ' + stage.etudiant.nom}"></dd>
+            <dt class="col-sm-3">Entreprise</dt>
+            <dd class="col-sm-9" th:text="${stage.entreprise.nom}"></dd>
+            <dt class="col-sm-3">Début</dt>
+            <dd class="col-sm-9" th:text="${#dates.format(stage.dateDebut, 'dd/MM/yyyy')}"></dd>
+            <dt class="col-sm-3">Fin</dt>
+            <dd class="col-sm-9" th:text="${#dates.format(stage.dateFin, 'dd/MM/yyyy')}"></dd>
+            <dt class="col-sm-3">État</dt>
+            <dd class="col-sm-9">
+                <span class="badge bg-success" th:if="${stage.termine}">Terminé</span>
+                <span class="badge bg-secondary" th:unless="${stage.termine}">En cours</span>
+            </dd>
+        </dl>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Étapes
+        </div>
+        <div class="card-body" th:if="${etapes.empty}">Aucune étape.</div>
+        <div class="table-responsive" th:unless="${etapes.empty}">
+            <table class="table table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>Étape</th>
+                    <th>Avancement</th>
+                    <th>Commentaire</th>
+                    <th>État</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="etape : ${etapes}">
+                    <td th:text="${etape.libelle}"></td>
+                    <td th:text="${etape.pourcentage + ' %'}"></td>
+                    <td th:text="${etape.commentaire}"></td>
+                    <td>
+                        <span class="badge bg-success" th:if="${etape.validee}">Validée</span>
+                        <span class="badge bg-secondary" th:unless="${etape.validee}">Non validée</span>
+                    </td>
+                    <td>
+                        <form th:if="${etape.pourcentage == 100 and !etape.validee}"
+                              th:action="@{/enseignant/etapes/valider}" method="post">
+                            <input type="hidden" name="id" th:value="${etape.id}"/>
+                            <input type="hidden" name="stageId" th:value="${stage.id}"/>
+                            <button class="btn btn-success btn-sm" type="submit">Valider</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Livrables
+        </div>
+        <div class="card-body" th:if="${livrables.empty}">Aucun livrable.</div>
+        <div class="table-responsive" th:unless="${livrables.empty}">
+            <table class="table table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>Titre</th>
+                    <th>Description</th>
+                    <th>Lien</th>
+                    <th>Déposé le</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="livrable : ${livrables}">
+                    <td th:text="${livrable.titre}"></td>
+                    <td th:text="${livrable.description}"></td>
+                    <td>
+                        <a th:if="${!#strings.isEmpty(livrable.lien)}" th:href="${livrable.lien}"
+                           target="_blank" rel="noopener noreferrer">Ouvrir le lien</a>
+                    </td>
+                    <td th:text="${#dates.format(livrable.dateDepot, 'dd/MM/yyyy')}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Réunions
+            <a class="btn btn-primary btn-sm" th:href="@{/enseignant/reunions/form(stageId=${stage.id})}">Ajouter une réunion</a>
+        </div>
+        <div class="card-body" th:if="${reunions.empty}">Aucune réunion.</div>
+        <div class="table-responsive" th:unless="${reunions.empty}">
+            <table class="table table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Sujet</th>
+                    <th>Compte rendu</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="reunion : ${reunions}">
+                    <td th:text="${#dates.format(reunion.date, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${reunion.sujet}"></td>
+                    <td th:text="${reunion.compteRendu}"></td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-outline-primary btn-sm"
+                           th:href="@{/enseignant/reunions/edit(id=${reunion.id})}">Modifier</a>
+                        <form class="d-inline" th:action="@{/enseignant/reunions/delete}" method="post"
+                              onsubmit="return confirm('Supprimer cette réunion ?')">
+                            <input type="hidden" name="id" th:value="${reunion.id}"/>
+                            <input type="hidden" name="stageId" th:value="${stage.id}"/>
+                            <button class="btn btn-outline-danger btn-sm" type="submit">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Observations et recommandations
+            <a class="btn btn-primary btn-sm" th:href="@{/enseignant/observations/form(stageId=${stage.id})}">Ajouter une observation</a>
+        </div>
+        <div class="card-body" th:if="${observations.empty}">Aucune observation.</div>
+        <div class="table-responsive" th:unless="${observations.empty}">
+            <table class="table table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Observation</th>
+                    <th>Recommandation</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="observation : ${observations}">
+                    <td th:text="${#dates.format(observation.date, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${observation.contenu}"></td>
+                    <td th:text="${observation.recommandation}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <a class="btn btn-secondary" th:href="@{/enseignant/etudiants/index}">Retour à mes étudiants</a>
+</section>
+</body>
+</html>

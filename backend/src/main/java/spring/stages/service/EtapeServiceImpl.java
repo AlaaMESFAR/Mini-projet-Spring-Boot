@@ -36,13 +36,19 @@ public class EtapeServiceImpl implements IEtapeService {
     }
 
     @Override
-    public Etape declarerAvancement(Long id, int pourcentage, String commentaire, String username) {
+    public Etape trouverModifiable(Long id, String username) {
         Etape etape = trouver(id);
         Stage monStage = stageService.trouverPourEtudiant(username);
         if (!etape.getStage().getId().equals(monStage.getId())) {
             throw new AccesInterditException("Cette étape n'est pas dans votre stage");
         }
         verifierNonValidee(etape);
+        return etape;
+    }
+
+    @Override
+    public Etape declarerAvancement(Long id, int pourcentage, String commentaire, String username) {
+        Etape etape = trouverModifiable(id, username);
         if (pourcentage < 0 || pourcentage > 100) {
             throw new RegleMetierException("Le pourcentage doit être entre 0 et 100");
         }
