@@ -28,6 +28,12 @@ public class EntrepriseController {
     @Autowired
     private IEntrepriseService entrepriseService;
 
+    // The form always fills a new object, never one loaded from the database
+    @ModelAttribute("entreprise")
+    public Entreprise nouvelleEntreprise() {
+        return new Entreprise();
+    }
+
     // The form can fill only these fields, never the id
     @InitBinder("entreprise")
     public void limiterLesChamps(WebDataBinder binder) {
@@ -45,8 +51,7 @@ public class EntrepriseController {
     }
 
     @GetMapping("/form")
-    public String form(Model model) {
-        model.addAttribute("entreprise", new Entreprise());
+    public String form() {
         return "admin/formEntreprise";
     }
 

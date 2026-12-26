@@ -83,8 +83,8 @@ mini-projet/
 │     │  ├─ exception/         IntrouvableException, AccesInterditException,
 │     │  │                     RegleMetierException
 │     │  ├─ dto/               used only by the REST controllers
-│     │  └─ controller/        EtudiantController... (Thymeleaf)
-│     │     └─ rest/           EtudiantRESTController... (JSON)
+│     │  ├─ controller/        EtudiantController... (Thymeleaf), ErreurAdvice
+│     │  └─ rest/              EtudiantRESTController... (JSON)
 │     └─ resources/            templates/, static/css/, application.properties
 └─ frontend/
    ├─ Dockerfile, nginx.conf
@@ -107,7 +107,7 @@ Angular ← RESTController + DTO ─┘
 | Layer | Its only role | Calls |
 |---|---|---|
 | `controller` | Receive the request, choose the view | `service` |
-| `controller.rest` | Receive the request, convert entity ↔ DTO | `service` |
+| `rest` | Receive the request, convert entity ↔ DTO | `service` |
 | `service` | Business rules, access rules, transactions | `repository` |
 | `repository` | Database access | MySQL |
 | `model` | Entities, passed between layers | – |
@@ -251,7 +251,8 @@ Other rules:
 | `AccesInterditException` or wrong role | Error page | 403 |
 | `IntrouvableException` or unknown URL | Error page | 404 |
 
-- The REST `@RestControllerAdvice` applies only to `@RestController` classes and has priority over the Thymeleaf `@ControllerAdvice`.
+- `ErreurAdvice` applies only to the package `controller` (Thymeleaf). The REST `@RestControllerAdvice` will apply only to the package `rest`.
+- Errors outside the controllers, such as an unknown URL, use the same pages: Spring Boot finds them in `templates/error/`.
 - An API error never returns an HTML page. This includes 401 and 403 errors raised by Spring Security, and unknown `/api/**` URLs.
 - Angular shows the field errors in the form.
 

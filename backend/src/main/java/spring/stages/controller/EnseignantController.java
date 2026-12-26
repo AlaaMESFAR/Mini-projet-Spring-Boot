@@ -28,6 +28,12 @@ public class EnseignantController {
     @Autowired
     private IEnseignantService enseignantService;
 
+    // The form always fills a new object, never one loaded from the database
+    @ModelAttribute("enseignant")
+    public Enseignant nouvelEnseignant() {
+        return new Enseignant();
+    }
+
     // The form can fill only these fields, never the id, the role or the password
     @InitBinder("enseignant")
     public void limiterLesChamps(WebDataBinder binder) {
@@ -45,8 +51,7 @@ public class EnseignantController {
     }
 
     @GetMapping("/form")
-    public String form(Model model) {
-        model.addAttribute("enseignant", new Enseignant());
+    public String form() {
         return "admin/formEnseignant";
     }
 

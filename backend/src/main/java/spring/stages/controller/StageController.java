@@ -36,6 +36,12 @@ public class StageController {
     @Autowired
     private IEntrepriseService entrepriseService;
 
+    // The form always fills a new object, never one loaded from the database
+    @ModelAttribute("stage")
+    public Stage nouveauStage() {
+        return new Stage();
+    }
+
     // The form can fill only these fields, never the id or the student
     @InitBinder("stage")
     public void limiterLesChamps(WebDataBinder binder) {
@@ -54,7 +60,6 @@ public class StageController {
 
     @GetMapping("/form")
     public String form(Model model) {
-        model.addAttribute("stage", new Stage());
         return afficherAjout(null, null, model);
     }
 

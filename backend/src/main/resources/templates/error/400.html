@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Demande incorrecte</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <div class="card col-md-6 offset-md-3">
+        <div class="card-header">Demande incorrecte</div>
+        <div class="card-body">
+            <p>L'adresse ou les données envoyées ne sont pas correctes.</p>
+            <a class="btn btn-primary" th:href="@{/accueil}">Retour à l'accueil</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>
