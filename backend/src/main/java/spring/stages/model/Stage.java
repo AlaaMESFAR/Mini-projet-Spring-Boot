@@ -153,4 +153,14 @@ public class Stage {
     public void setLivrables(Collection<Livrable> livrables) {
         this.livrables = livrables;
     }
+
+    // Finished = all its steps are validated
+    public boolean isTermine() {
+        for (Etape etape : etapes) {
+            if (!etape.isValidee()) {
+                return false;
+            }
+        }
+        return !etapes.isEmpty();
+    }
 }
