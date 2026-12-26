@@ -20,7 +20,7 @@ import spring.stages.model.Stage;
 import spring.stages.repository.RoleRepository;
 
 // No @Transactional on this test: it proves that the one on the services is enough,
-// as in the real application. The test deletes its own data at the end.
+// as in the real application. The test deletes its own data at the end, except the roles.
 @SpringBootTest
 @ActiveProfiles("test")
 public class TransactionServiceTest {
@@ -66,7 +66,6 @@ public class TransactionServiceTest {
         etudiantService.supprimer(etudiantId);
         enseignantService.supprimer(enseignantId);
         entrepriseService.supprimer(entrepriseId);
-        roleRepos.deleteAll();
         assertEquals(0, stageService.listerTous().size());
     }
 
@@ -82,6 +81,5 @@ public class TransactionServiceTest {
 
         assertEquals("Nour", etudiantService.trouver(id).getNom());
         etudiantService.supprimer(id);
-        roleRepos.deleteAll();
     }
 }

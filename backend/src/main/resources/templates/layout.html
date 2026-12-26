@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Gestion des stages</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/mon_style.css}"/>
+</head>
+<body>
+
+<header>
+    <nav class="navbar navbar-expand bg-light border-bottom">
+        <div class="container-fluid">
+            <span class="navbar-brand">Gestion des stages</span>
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/accueil}">Accueil</a></li>
+                <li class="nav-item" th:if="${role == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/accueil}">Espace administrateur</a>
+                </li>
+                <li class="nav-item" th:if="${role == 'ENSEIGNANT'}">
+                    <a class="nav-link" th:href="@{/enseignant/accueil}">Espace enseignant</a>
+                </li>
+                <li class="nav-item" th:if="${role == 'ETUDIANT'}">
+                    <a class="nav-link" th:href="@{/etudiant/accueil}">Espace étudiant</a>
+                </li>
+            </ul>
+            <a class="nav-link" th:href="@{/logout}"
+               onclick="return confirm('Voulez-vous vraiment quitter ?')">Déconnexion</a>
+        </div>
+    </nav>
+</header>
+
+<section class="container spacer" layout:fragment="content">
+</section>
+
+<footer class="fixed-bottom bg-light border-top p-2">
+    <div class="container">
+        <small>Gestion des stages et du suivi des étudiants</small>
+    </div>
+</footer>
+
+</body>
+</html>

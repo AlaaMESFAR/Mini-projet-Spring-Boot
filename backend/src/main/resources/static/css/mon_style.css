@@ -1,0 +1,12 @@
+.red {
+    color: red;
+}
+
+.spacer {
+    margin-top: 40px;
+}
+
+/* Keeps space for the fixed footer */
+body {
+    padding-bottom: 70px;
+}

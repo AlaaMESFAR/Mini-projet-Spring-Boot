@@ -6,6 +6,11 @@ public interface IUserService {
 
     User creerCompte(String username, String motDePasse, String nomRole);
 
+    // These two do nothing if the role or the admin already exists
+    void creerRole(String nomRole, String description);
+
+    void creerAdmin(String username, String motDePasse);
+
     // An empty password keeps the old one
     void changerMotDePasse(User user, String motDePasse);
 }
