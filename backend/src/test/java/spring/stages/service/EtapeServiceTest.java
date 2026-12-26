@@ -31,6 +31,21 @@ public class EtapeServiceTest extends ServiceTest {
     }
 
     @Test
+    public void accepterLesPourcentages0Et100() {
+        assertEquals(100, etapeService.declarerAvancement(id, 100, "", "sami").getPourcentage());
+        assertEquals(0, etapeService.declarerAvancement(id, 0, "", "sami").getPourcentage());
+    }
+
+    @Test
+    public void refuserLesPourcentagesMoins1Et101() {
+        etapeService.declarerAvancement(id, 40, "", "sami");
+
+        assertThrows(RegleMetierException.class, () -> etapeService.declarerAvancement(id, -1, "", "sami"));
+        assertThrows(RegleMetierException.class, () -> etapeService.declarerAvancement(id, 101, "", "sami"));
+        assertEquals(40, etapesDeSami().get(0).getPourcentage());
+    }
+
+    @Test
     public void refuserDeValiderAvant100() {
         etapeService.declarerAvancement(id, 99, "Presque", "sami");
 

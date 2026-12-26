@@ -43,6 +43,9 @@ public class EtapeServiceImpl implements IEtapeService {
             throw new AccesInterditException("Cette étape n'est pas dans votre stage");
         }
         verifierNonValidee(etape);
+        if (pourcentage < 0 || pourcentage > 100) {
+            throw new RegleMetierException("Le pourcentage doit être entre 0 et 100");
+        }
         etape.setPourcentage(pourcentage);
         etape.setCommentaire(commentaire);
         return etapeRepos.save(etape);
