@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Mes étudiants</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <h3 class="mb-3">Mes étudiants</h3>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Étudiant</th>
+                <th>Email</th>
+                <th>Stage</th>
+                <th>État</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="etudiant : ${etudiants}">
+                <td th:text="${etudiant.prenom + ' ' + etudiant.nom}"></td>
+                <td th:text="${etudiant.email}"></td>
+                <td th:text="${etudiant.stage != null} ? ${etudiant.stage.sujet} : 'Pas de stage'"></td>
+                <td>
+                    <th:block th:if="${etudiant.stage != null}">
+                        <span class="badge bg-success" th:if="${etudiant.stage.termine}">Terminé</span>
+                        <span class="badge bg-secondary" th:unless="${etudiant.stage.termine}">En cours</span>
+                    </th:block>
+                </td>
+                <td>
+                    <a class="btn btn-outline-primary btn-sm" th:if="${etudiant.stage != null}"
+                       th:href="@{/enseignant/stages/detail(id=${etudiant.stage.id})}">Voir le stage</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p th:if="${etudiants.empty}">Aucun étudiant ne vous est affecté.</p>
+</section>
+</body>
+</html>

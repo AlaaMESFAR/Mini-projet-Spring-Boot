@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Mon stage</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <h3 class="mb-3">Mon stage</h3>
+    <div class="card mb-4">
+        <div class="card-header">Informations</div>
+        <dl class="card-body row mb-0">
+            <dt class="col-sm-3">Sujet</dt>
+            <dd class="col-sm-9" th:text="${stage.sujet}"></dd>
+            <dt class="col-sm-3">Entreprise</dt>
+            <dd class="col-sm-9" th:text="${stage.entreprise.nom}"></dd>
+            <dt class="col-sm-3">Enseignant</dt>
+            <dd class="col-sm-9" th:text="${stage.etudiant.enseignant != null} ? ${stage.etudiant.enseignant.prenom + ' ' + stage.etudiant.enseignant.nom} : 'Non affecté'"></dd>
+            <dt class="col-sm-3">Début</dt>
+            <dd class="col-sm-9" th:text="${#dates.format(stage.dateDebut, 'dd/MM/yyyy')}"></dd>
+            <dt class="col-sm-3">Fin</dt>
+            <dd class="col-sm-9" th:text="${#dates.format(stage.dateFin, 'dd/MM/yyyy')}"></dd>
+            <dt class="col-sm-3">État</dt>
+            <dd class="col-sm-9">
+                <span class="badge bg-success" th:if="${stage.termine}">Terminé</span>
+                <span class="badge bg-secondary" th:unless="${stage.termine}">En cours</span>
+            </dd>
+        </dl>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Étapes
+        </div>
+        <div class="card-body" th:if="${etapes.empty}">Aucune étape.</div>
+        <div class="table-responsive" th:unless="${etapes.empty}">
+            <table class="table table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>Étape</th>
+                    <th>Avancement</th>
+                    <th>Commentaire</th>
+                    <th>État</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="etape : ${etapes}">
+                    <td th:text="${etape.libelle}"></td>
+                    <td th:text="${etape.pourcentage + ' %'}"></td>
+                    <td th:text="${etape.commentaire}"></td>
+                    <td>
+                        <span class="badge bg-success" th:if="${etape.validee}">Validée</span>
+                        <span class="badge bg-secondary" th:unless="${etape.validee}">Non validée</span>
+                    </td>
+                    <td>
+                        <a class="btn btn-outline-primary btn-sm text-nowrap" th:unless="${etape.validee}"
+                           th:href="@{/etudiant/etapes/edit(id=${etape.id})}">Déclarer</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Livrables
+            <a class="btn btn-primary btn-sm" th:href="@{/etudiant/livrables/form}">Déposer un livrable</a>
+        </div>
+        <div class="card-body" th:if="${livrables.empty}">Aucun livrable.</div>
+        <div class="table-responsive" th:unless="${livrables.empty}">
+            <table class="table table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>Titre</th>
+                    <th>Description</th>
+                    <th>Lien</th>
+                    <th>Déposé le</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="livrable : ${livrables}">
+                    <td th:text="${livrable.titre}"></td>
+                    <td th:text="${livrable.description}"></td>
+                    <td>
+                        <a th:if="${!#strings.isEmpty(livrable.lien)}" th:href="${livrable.lien}"
+                           target="_blank" rel="noopener noreferrer">Ouvrir le lien</a>
+                    </td>
+                    <td th:text="${#dates.format(livrable.dateDepot, 'dd/MM/yyyy')}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Observations de l'enseignant
+        </div>
+        <div class="card-body" th:if="${observations.empty}">Aucune observation.</div>
+        <div class="table-responsive" th:unless="${observations.empty}">
+            <table class="table table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Observation</th>
+                    <th>Recommandation</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="observation : ${observations}">
+                    <td th:text="${#dates.format(observation.date, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${observation.contenu}"></td>
+                    <td th:text="${observation.recommandation}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

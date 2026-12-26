@@ -10,6 +10,9 @@ public interface IEtapeService {
 
     List<Etape> listerPourEnseignant(Long stageId, String username);
 
+    // The step of this student, refused if it is already validated
+    Etape trouverModifiable(Long id, String username);
+
     // By the student, on their own stage
     Etape declarerAvancement(Long id, int pourcentage, String commentaire, String username);
 

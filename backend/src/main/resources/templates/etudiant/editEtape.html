@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Déclarer l'avancement</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <div class="card col-md-6 offset-md-3">
+        <div class="card-header" th:text="${'Avancement : ' + libelle}"></div>
+        <form class="card-body" th:action="@{update}" method="post" th:object="${etape}">
+            <input type="hidden" name="id" th:value="${id}"/>
+            <div class="mb-3">
+                <label class="form-label" for="pourcentage">Pourcentage</label>
+                <input class="form-control" type="number" min="0" max="100" th:field="*{pourcentage}"/>
+                <span class="red" th:errors="*{pourcentage}"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="commentaire">Commentaire</label>
+                <textarea class="form-control" rows="3" th:field="*{commentaire}"></textarea>
+                <span class="red" th:errors="*{commentaire}"></span>
+            </div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-secondary" th:href="@{/etudiant/stage}">Annuler</a>
+        </form>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Ajouter une observation</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <div class="card col-md-6 offset-md-3">
+        <div class="card-header" th:text="${'Ajouter une observation : ' + stage.etudiant.prenom + ' ' + stage.etudiant.nom}"></div>
+        <form class="card-body" th:action="@{save}" method="post" th:object="${observation}">
+            <input type="hidden" name="stageId" th:value="${stage.id}"/>
+            <div class="mb-3">
+                <label class="form-label" for="contenu">Observation</label>
+                <textarea class="form-control" rows="3" th:field="*{contenu}"></textarea>
+                <span class="red" th:errors="*{contenu}"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="recommandation">Recommandation</label>
+                <textarea class="form-control" rows="3" th:field="*{recommandation}"></textarea>
+                <span class="red" th:errors="*{recommandation}"></span>
+            </div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-secondary" th:href="@{/enseignant/stages/detail(id=${stage.id})}">Annuler</a>
+        </form>
+    </div>
+</section>
+</body>
+</html>

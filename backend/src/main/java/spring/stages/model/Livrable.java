@@ -28,7 +28,7 @@ public class Livrable {
     private String description;
 
     // Only web links: a "javascript:" link would run code when clicked
-    @Pattern(regexp = "(https?://.*)?")
+    @Pattern(regexp = "(https?://.*)?", message = "doit commencer par http:// ou https://")
     @Size(max = 500)
     private String lien;
 
