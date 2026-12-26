@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Affecter un enseignant</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <div class="card col-md-6 offset-md-3">
+        <div class="card-header">Affecter un enseignant</div>
+        <form class="card-body" th:action="@{affecter}" method="post">
+            <input type="hidden" name="id" th:value="${etudiant.id}"/>
+            <p>Étudiant : <strong th:text="${etudiant.prenom + ' ' + etudiant.nom}"></strong></p>
+            <div class="mb-3">
+                <label class="form-label" for="enseignantId">Enseignant</label>
+                <select class="form-select" id="enseignantId" name="enseignantId" required>
+                    <option value="">Choisir un enseignant</option>
+                    <option th:each="enseignant : ${enseignants}" th:value="${enseignant.id}"
+                            th:text="${enseignant.prenom + ' ' + enseignant.nom}"
+                            th:selected="${etudiant.enseignant != null and etudiant.enseignant.id == enseignant.id}"></option>
+                </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-secondary" th:href="@{index}">Annuler</a>
+        </form>
+    </div>
+</section>
+</body>
+</html>

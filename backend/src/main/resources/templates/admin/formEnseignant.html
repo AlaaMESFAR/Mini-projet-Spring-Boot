@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Ajouter un enseignant</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <div class="card col-md-6 offset-md-3">
+        <div class="card-header">Ajouter un enseignant</div>
+        <form class="card-body" th:action="@{save}" method="post" th:object="${enseignant}">
+            <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}"
+                 th:text="${#fields.globalErrors()[0]}"></div>
+            <div class="mb-3">
+                <label class="form-label" for="nom">Nom</label>
+                <input class="form-control" type="text" th:field="*{nom}"/>
+                <span class="red" th:errors="*{nom}"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="prenom">Prénom</label>
+                <input class="form-control" type="text" th:field="*{prenom}"/>
+                <span class="red" th:errors="*{prenom}"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" type="text" th:field="*{email}"/>
+                <span class="red" th:errors="*{email}"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="user.username">Nom d'utilisateur</label>
+                <input class="form-control" type="text" th:field="*{user.username}"/>
+                <span class="red" th:errors="*{user.username}"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="motDePasse">Mot de passe</label>
+                <input class="form-control" type="password" id="motDePasse" name="motDePasse" autocomplete="new-password" required/>
+            </div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-secondary" th:href="@{index}">Annuler</a>
+        </form>
+    </div>
+</section>
+</body>
+</html>

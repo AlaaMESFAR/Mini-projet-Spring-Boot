@@ -238,6 +238,7 @@ Other rules:
 - Deleting a student or teacher also deletes their `User`.
 - Deleting a stage also deletes its étapes, réunions, observations and livrables. Both interfaces ask for confirmation.
 - When editing a student or teacher, an empty password keeps the old one.
+- An email belongs to only one person, student or teacher.
 - The role is set by the service when the account is created. No form can change it.
 
 ## 7. Errors and validation

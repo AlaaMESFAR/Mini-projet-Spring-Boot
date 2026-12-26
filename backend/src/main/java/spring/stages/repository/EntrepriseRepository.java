@@ -13,6 +13,8 @@ public interface EntrepriseRepository extends JpaRepository<Entreprise, Long> {
 
     Page<Entreprise> findByNomLike(String motCle, Pageable pageable);
 
+    long countByNomLike(String motCle);
+
     // left join: a company without internships is counted as 0
     @Query("select en.nom, count(s) from Entreprise en"
             + " left join Stage s on s.entreprise = en"

@@ -19,8 +19,6 @@ import spring.stages.repository.StageRepository;
 @Transactional
 public class EntrepriseServiceImpl implements IEntrepriseService {
 
-    private static final int TAILLE_PAGE = 6;
-
     @Autowired
     private EntrepriseRepository entrepriseRepos;
 
@@ -29,8 +27,9 @@ public class EntrepriseServiceImpl implements IEntrepriseService {
 
     @Override
     public Page<Entreprise> chercher(String motCle, int page) {
-        PageRequest demande = PageRequest.of(page, TAILLE_PAGE, Sort.by("nom", "id"));
-        return entrepriseRepos.findByNomLike("%" + motCle + "%", demande);
+        String filtre = "%" + motCle + "%";
+        PageRequest demande = Pagination.creer(page, entrepriseRepos.countByNomLike(filtre), "nom");
+        return entrepriseRepos.findByNomLike(filtre, demande);
     }
 
     @Override

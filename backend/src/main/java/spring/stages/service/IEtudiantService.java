@@ -24,6 +24,8 @@ public interface IEtudiantService {
 
     Etudiant affecterEnseignant(Long etudiantId, Long enseignantId);
 
+    List<Etudiant> listerSansStage();
+
     // Only the students of this teacher
     List<Etudiant> listerPourEnseignant(String username);
 }

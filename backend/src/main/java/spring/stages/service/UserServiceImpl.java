@@ -11,6 +11,8 @@ import spring.stages.exception.IntrouvableException;
 import spring.stages.exception.RegleMetierException;
 import spring.stages.model.Role;
 import spring.stages.model.User;
+import spring.stages.repository.EnseignantRepository;
+import spring.stages.repository.EtudiantRepository;
 import spring.stages.repository.RoleRepository;
 import spring.stages.repository.UserRepository;
 
@@ -26,6 +28,12 @@ public class UserServiceImpl implements IUserService {
 
     @Autowired
     private RoleRepository roleRepos;
+
+    @Autowired
+    private EtudiantRepository etudiantRepos;
+
+    @Autowired
+    private EnseignantRepository enseignantRepos;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -47,6 +55,14 @@ public class UserServiceImpl implements IUserService {
         user.setActived(true);
         user.getRoles().add(role);
         return user;
+    }
+
+    @Override
+    public void verifierEmailLibre(String email, String username) {
+        if (etudiantRepos.existsByEmailAndUserUsernameNot(email, username)
+                || enseignantRepos.existsByEmailAndUserUsernameNot(email, username)) {
+            throw new RegleMetierException("Cet email est déjà utilisé");
+        }
     }
 
     @Override

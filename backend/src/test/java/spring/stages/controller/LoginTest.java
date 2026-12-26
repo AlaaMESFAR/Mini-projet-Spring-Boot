@@ -5,37 +5,21 @@ import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.ResultActions;
 
-import spring.stages.DonneesInitiales;
 import spring.stages.model.User;
 import spring.stages.repository.UserRepository;
 import spring.stages.service.IUserService;
-import spring.stages.service.ServiceTest;
 
-// Uses the accounts of ServiceTest: teacher "triki" and student "sami", password "secret"
-@AutoConfigureMockMvc
-public class LoginTest extends ServiceTest {
-
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private DonneesInitiales donneesInitiales;
+public class LoginTest extends ControllerTest {
 
     @Autowired
     private IUserService userService;
@@ -45,15 +29,6 @@ public class LoginTest extends ServiceTest {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
-
-    @Value("${ADMIN_PASSWORD}")
-    private String motDePasseAdmin;
-
-    @BeforeEach
-    public void enregistrerLesComptes() {
-        donneesInitiales.run();
-        relireDepuisMySQL();
-    }
 
     @Test
     public void sansLoginOnEstRedirigeVersLogin() throws Exception {
@@ -130,16 +105,6 @@ public class LoginTest extends ServiceTest {
         assertTrue(passwordEncoder.matches(motDePasseAdmin, admin.getPassword()));
         assertEquals(1, admin.getRoles().size());
         assertEquals("ADMIN", admin.getRoles().iterator().next().getRole());
-    }
-
-    private ResultActions seConnecter(String username, String motDePasse) throws Exception {
-        return mockMvc.perform(post("/login").param("username", username).param("password", motDePasse));
-    }
-
-    private MockHttpSession session(String username, String motDePasse) throws Exception {
-        return (MockHttpSession) seConnecter(username, motDePasse)
-                .andExpect(redirectedUrl("/accueil"))
-                .andReturn().getRequest().getSession();
     }
 
     private void verifierEspaces(MockHttpSession session, int admin, int enseignant, int etudiant)

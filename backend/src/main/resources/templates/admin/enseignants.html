@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Enseignants</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <div class="d-flex justify-content-between mb-3">
+        <h3>Enseignants</h3>
+        <a class="btn btn-primary" th:href="@{form}">Ajouter un enseignant</a>
+    </div>
+
+    <form class="row g-2 mb-3" th:action="@{index}" method="get">
+        <div class="col-auto">
+            <input class="form-control" type="text" name="motCle" placeholder="Nom" aria-label="Nom" th:value="${motCle}"/>
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-secondary" type="submit">Chercher</button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Nom d'utilisateur</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="enseignant : ${pageEnseignants.content}">
+                <td th:text="${enseignant.nom}"></td>
+                <td th:text="${enseignant.prenom}"></td>
+                <td th:text="${enseignant.email}"></td>
+                <td th:text="${enseignant.user.username}"></td>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" th:href="@{edit(id=${enseignant.id})}">Modifier</a>
+                    <form class="d-inline" th:action="@{delete}" method="post"
+                          onsubmit="return confirm('Supprimer l\'enseignant et son compte ?')">
+                        <input type="hidden" name="id" th:value="${enseignant.id}"/>
+                        <input type="hidden" name="page" th:value="${pageCourante}"/>
+                        <input type="hidden" name="motCle" th:value="${motCle}"/>
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p th:if="${pageEnseignants.empty}">Aucun enseignant</p>
+
+    <ul class="nav nav-pills" th:if="${pageEnseignants.totalPages > 1}">
+        <li class="nav-item" th:each="p : ${#numbers.sequence(0, pageEnseignants.totalPages - 1)}">
+            <a class="nav-link" th:classappend="${p == pageCourante} ? 'active'"
+               th:text="${p + 1}" th:href="@{index(page=${p}, motCle=${motCle})}"></a>
+        </li>
+    </ul>
+</section>
+</body>
+</html>

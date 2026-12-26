@@ -15,10 +15,25 @@
     <nav class="navbar navbar-expand bg-light border-bottom">
         <div class="container-fluid">
             <span class="navbar-brand">Gestion des stages</span>
-            <ul class="navbar-nav me-auto">
+            <ul class="navbar-nav flex-wrap me-auto">
                 <li class="nav-item"><a class="nav-link" th:href="@{/accueil}">Accueil</a></li>
                 <li class="nav-item" th:if="${role == 'ADMIN'}">
-                    <a class="nav-link" th:href="@{/admin/accueil}">Espace administrateur</a>
+                    <a class="nav-link" th:href="@{/admin/accueil}">Administration</a>
+                </li>
+                <li class="nav-item" th:if="${role == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/etudiants/index}">Étudiants</a>
+                </li>
+                <li class="nav-item" th:if="${role == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/enseignants/index}">Enseignants</a>
+                </li>
+                <li class="nav-item" th:if="${role == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/entreprises/index}">Entreprises</a>
+                </li>
+                <li class="nav-item" th:if="${role == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/stages/index}">Stages</a>
+                </li>
+                <li class="nav-item" th:if="${role == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/statistiques/index}">Statistiques</a>
                 </li>
                 <li class="nav-item" th:if="${role == 'ENSEIGNANT'}">
                     <a class="nav-link" th:href="@{/enseignant/accueil}">Espace enseignant</a>
@@ -32,6 +47,12 @@
         </div>
     </nav>
 </header>
+
+<!-- Messages sent by a controller after a redirect -->
+<div class="container spacer" th:if="${message != null or erreur != null}">
+    <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+    <div class="alert alert-danger" th:if="${erreur}" th:text="${erreur}"></div>
+</div>
 
 <section class="container spacer" layout:fragment="content">
 </section>

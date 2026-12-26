@@ -20,8 +20,6 @@ import spring.stages.repository.StageRepository;
 @Transactional
 public class EtudiantServiceImpl implements IEtudiantService {
 
-    private static final int TAILLE_PAGE = 6;
-
     @Autowired
     private EtudiantRepository etudiantRepos;
 
@@ -36,8 +34,9 @@ public class EtudiantServiceImpl implements IEtudiantService {
 
     @Override
     public Page<Etudiant> chercher(String motCle, int page) {
-        PageRequest demande = PageRequest.of(page, TAILLE_PAGE, Sort.by("nom", "id"));
-        return etudiantRepos.findByNomLike("%" + motCle + "%", demande);
+        String filtre = "%" + motCle + "%";
+        PageRequest demande = Pagination.creer(page, etudiantRepos.countByNomLike(filtre), "nom");
+        return etudiantRepos.findByNomLike(filtre, demande);
     }
 
     @Override
@@ -54,6 +53,7 @@ public class EtudiantServiceImpl implements IEtudiantService {
     @Override
     public Etudiant ajouter(Etudiant donnees, String username, String motDePasse) {
         User user = userService.creerCompte(username, motDePasse, "ETUDIANT");
+        userService.verifierEmailLibre(donnees.getEmail(), username);
         Etudiant etudiant = new Etudiant(donnees.getNom(), donnees.getPrenom(), donnees.getEmail(), user);
         return etudiantRepos.save(etudiant);
     }
@@ -61,6 +61,7 @@ public class EtudiantServiceImpl implements IEtudiantService {
     @Override
     public Etudiant modifier(Long id, Etudiant donnees, String motDePasse) {
         Etudiant etudiant = trouver(id);
+        userService.verifierEmailLibre(donnees.getEmail(), etudiant.getUser().getUsername());
         etudiant.setNom(donnees.getNom());
         etudiant.setPrenom(donnees.getPrenom());
         etudiant.setEmail(donnees.getEmail());
@@ -82,6 +83,11 @@ public class EtudiantServiceImpl implements IEtudiantService {
         Etudiant etudiant = trouver(etudiantId);
         etudiant.setEnseignant(enseignantService.trouver(enseignantId));
         return etudiantRepos.save(etudiant);
+    }
+
+    @Override
+    public List<Etudiant> listerSansStage() {
+        return etudiantRepos.trouverSansStage();
     }
 
     @Override
