@@ -23,8 +23,6 @@ import spring.stages.repository.StageRepository;
 @Transactional
 public class StageServiceImpl implements IStageService {
 
-    private static final int TAILLE_PAGE = 6;
-
     private static final String[] ETAPES = { "Démarrage", "Analyse", "Réalisation", "Rapport" };
 
     @Autowired
@@ -38,8 +36,9 @@ public class StageServiceImpl implements IStageService {
 
     @Override
     public Page<Stage> chercher(String motCle, int page) {
-        PageRequest demande = PageRequest.of(page, TAILLE_PAGE, Sort.by("sujet", "id"));
-        return stageRepos.findBySujetLike("%" + motCle + "%", demande);
+        String filtre = "%" + motCle + "%";
+        PageRequest demande = Pagination.creer(page, stageRepos.countBySujetLike(filtre), "sujet");
+        return stageRepos.findBySujetLike(filtre, demande);
     }
 
     @Override
@@ -55,6 +54,8 @@ public class StageServiceImpl implements IStageService {
 
     @Override
     public Stage ajouter(Stage donnees, Long etudiantId, Long entrepriseId) {
+        verifierChoix(etudiantId, "Choisissez un étudiant");
+        verifierChoix(entrepriseId, "Choisissez une entreprise");
         verifierDates(donnees);
         Etudiant etudiant = etudiantService.trouver(etudiantId);
         if (stageRepos.existsByEtudiantId(etudiantId)) {
@@ -73,6 +74,7 @@ public class StageServiceImpl implements IStageService {
 
     @Override
     public Stage modifier(Long id, Stage donnees, Long entrepriseId) {
+        verifierChoix(entrepriseId, "Choisissez une entreprise");
         verifierDates(donnees);
         Stage stage = trouver(id);
         stage.setSujet(donnees.getSujet());
@@ -104,6 +106,12 @@ public class StageServiceImpl implements IStageService {
     public Stage trouverPourEtudiant(String username) {
         return stageRepos.findByEtudiantUserUsername(username)
                 .orElseThrow(() -> new IntrouvableException("Vous n'avez pas encore de stage"));
+    }
+
+    private void verifierChoix(Long id, String message) {
+        if (id == null) {
+            throw new RegleMetierException(message);
+        }
     }
 
     private void verifierDates(Stage donnees) {

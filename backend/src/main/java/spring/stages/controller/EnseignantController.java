@@ -1,6 +1,7 @@
 package spring.stages.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -36,8 +37,9 @@ public class EnseignantController {
     @GetMapping("/index")
     public String index(Model model, @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "") String motCle) {
-        model.addAttribute("pageEnseignants", enseignantService.chercher(motCle, page));
-        model.addAttribute("pageCourante", page);
+        Page<Enseignant> resultat = enseignantService.chercher(motCle, page);
+        model.addAttribute("pageEnseignants", resultat);
+        model.addAttribute("pageCourante", resultat.getNumber());
         model.addAttribute("motCle", motCle);
         return "admin/enseignants";
     }
@@ -50,12 +52,13 @@ public class EnseignantController {
 
     @PostMapping("/save")
     public String save(@Valid @ModelAttribute("enseignant") Enseignant enseignant, BindingResult resultat,
-            @RequestParam String motDePasse, RedirectAttributes redirection) {
+            @RequestParam(name = "user.username", defaultValue = "") String username,
+            @RequestParam(defaultValue = "") String motDePasse, RedirectAttributes redirection) {
         if (resultat.hasErrors()) {
             return "admin/formEnseignant";
         }
         try {
-            enseignantService.ajouter(enseignant, enseignant.getUser().getUsername(), motDePasse);
+            enseignantService.ajouter(enseignant, username, motDePasse);
         } catch (RegleMetierException e) {
             resultat.reject("regle", e.getMessage());
             return "admin/formEnseignant";
@@ -72,7 +75,8 @@ public class EnseignantController {
 
     @PostMapping("/update")
     public String update(@RequestParam Long id, @Valid @ModelAttribute("enseignant") Enseignant enseignant,
-            BindingResult resultat, @RequestParam String motDePasse, Model model, RedirectAttributes redirection) {
+            BindingResult resultat, @RequestParam(defaultValue = "") String motDePasse,
+            Model model, RedirectAttributes redirection) {
         if (resultat.hasErrors()) {
             return afficherEdition(id, model);
         }

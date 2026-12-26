@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Statistiques</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <h3 class="mb-3">Statistiques</h3>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-header">Stages</div>
+                <div class="card-body fs-2" th:text="${total}"></div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-header">En cours</div>
+                <div class="card-body fs-2" th:text="${enCours}"></div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-header">Terminés</div>
+                <div class="card-body fs-2" th:text="${termines}"></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header">Stages par entreprise</div>
+                <table class="table table-striped mb-0">
+                    <thead>
+                    <tr>
+                        <th>Entreprise</th>
+                        <th>Stages</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="ligne : ${parEntreprise}">
+                        <td th:text="${ligne[0]}"></td>
+                        <td th:text="${ligne[1]}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header">Étudiants par enseignant</div>
+                <table class="table table-striped mb-0">
+                    <thead>
+                    <tr>
+                        <th>Enseignant</th>
+                        <th>Étudiants</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="ligne : ${parEnseignant}">
+                        <td th:text="${ligne[0]}"></td>
+                        <td th:text="${ligne[1]}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

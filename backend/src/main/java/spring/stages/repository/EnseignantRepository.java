@@ -13,6 +13,8 @@ public interface EnseignantRepository extends JpaRepository<Enseignant, Long> {
 
     Page<Enseignant> findByNomLike(String motCle, Pageable pageable);
 
+    long countByNomLike(String motCle);
+
     // left join: a teacher without students is counted as 0
     @Query("select concat(en.prenom, ' ', en.nom), count(et) from Enseignant en"
             + " left join Etudiant et on et.enseignant = en"

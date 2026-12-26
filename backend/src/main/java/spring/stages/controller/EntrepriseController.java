@@ -1,6 +1,7 @@
 package spring.stages.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -36,8 +37,9 @@ public class EntrepriseController {
     @GetMapping("/index")
     public String index(Model model, @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "") String motCle) {
-        model.addAttribute("pageEntreprises", entrepriseService.chercher(motCle, page));
-        model.addAttribute("pageCourante", page);
+        Page<Entreprise> resultat = entrepriseService.chercher(motCle, page);
+        model.addAttribute("pageEntreprises", resultat);
+        model.addAttribute("pageCourante", resultat.getNumber());
         model.addAttribute("motCle", motCle);
         return "admin/entreprises";
     }

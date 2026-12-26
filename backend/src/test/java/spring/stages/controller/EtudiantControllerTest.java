@@ -41,6 +41,31 @@ public class EtudiantControllerTest extends ControllerTest {
     }
 
     @Test
+    public void lesPagesInexistantesMontrentUnePageExistante() throws Exception {
+        verifierPagesInexistantes(BASE, "sami@test.tn");
+    }
+
+    @Test
+    public void supprimerLaDerniereLigneMontreLaPagePrecedente() throws Exception {
+        for (int i = 1; i <= 4; i++) {
+            creerEtudiant("etudiant" + i, triki);
+        }
+        Long id = creerEtudiant("zzz", triki).getId();
+        relireDepuisMySQL();
+
+        verifierSuppressionDerniereLigne(BASE, id, "sami@test.tn");
+    }
+
+    @Test
+    public void unAjoutSansUsernameMontreUneErreur() throws Exception {
+        mockMvc.perform(formulaire("/save", "Ali", "ali@test.tn", "secret"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("sont obligatoires")))
+                .andExpect(content().string(containsString("ali@test.tn")));
+        assertEquals(2, compter("Etudiant"));
+    }
+
+    @Test
     public void reserveAladmin() throws Exception {
         verifierReserveAdmin(BASE);
         for (String username : new String[] { "triki", "sami" }) {

@@ -29,6 +29,12 @@
                 <li class="nav-item" th:if="${role == 'ADMIN'}">
                     <a class="nav-link" th:href="@{/admin/entreprises/index}">Entreprises</a>
                 </li>
+                <li class="nav-item" th:if="${role == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/stages/index}">Stages</a>
+                </li>
+                <li class="nav-item" th:if="${role == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/statistiques/index}">Statistiques</a>
+                </li>
                 <li class="nav-item" th:if="${role == 'ENSEIGNANT'}">
                     <a class="nav-link" th:href="@{/enseignant/accueil}">Espace enseignant</a>
                 </li>

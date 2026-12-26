@@ -20,8 +20,6 @@ import spring.stages.repository.EtudiantRepository;
 @Transactional
 public class EnseignantServiceImpl implements IEnseignantService {
 
-    private static final int TAILLE_PAGE = 6;
-
     @Autowired
     private EnseignantRepository enseignantRepos;
 
@@ -33,8 +31,9 @@ public class EnseignantServiceImpl implements IEnseignantService {
 
     @Override
     public Page<Enseignant> chercher(String motCle, int page) {
-        PageRequest demande = PageRequest.of(page, TAILLE_PAGE, Sort.by("nom", "id"));
-        return enseignantRepos.findByNomLike("%" + motCle + "%", demande);
+        String filtre = "%" + motCle + "%";
+        PageRequest demande = Pagination.creer(page, enseignantRepos.countByNomLike(filtre), "nom");
+        return enseignantRepos.findByNomLike(filtre, demande);
     }
 
     @Override

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Ajouter un stage</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <div class="alert alert-warning" th:if="${etudiants.empty}">
+        Aucun étudiant sans stage : ajoutez d'abord un étudiant.
+    </div>
+    <div class="alert alert-warning" th:if="${entreprises.empty}">
+        Aucune entreprise : ajoutez d'abord une entreprise.
+    </div>
+
+    <div class="card col-md-6 offset-md-3" th:if="${!etudiants.empty and !entreprises.empty}">
+        <div class="card-header">Ajouter un stage</div>
+        <form class="card-body" th:action="@{save}" method="post" th:object="${stage}">
+            <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}"
+                 th:text="${#fields.globalErrors()[0]}"></div>
+            <div class="mb-3">
+                <label class="form-label" for="sujet">Sujet</label>
+                <input class="form-control" type="text" th:field="*{sujet}"/>
+                <span class="red" th:errors="*{sujet}"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="dateDebut">Date de début</label>
+                <input class="form-control" type="date" max="9999-12-31" th:field="*{dateDebut}"/>
+                <span class="red" th:errors="*{dateDebut}"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="dateFin">Date de fin</label>
+                <input class="form-control" type="date" max="9999-12-31" th:field="*{dateFin}"/>
+                <span class="red" th:errors="*{dateFin}"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="etudiantId">Étudiant</label>
+                <select class="form-select" id="etudiantId" name="etudiantId" required>
+                    <option value="">Choisir un étudiant</option>
+                    <option th:each="choix : ${etudiants}" th:value="${choix.id}" th:text="${choix.prenom + ' ' + choix.nom}"
+                            th:selected="${choix.id == etudiantId}"></option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="entrepriseId">Entreprise</label>
+                <select class="form-select" id="entrepriseId" name="entrepriseId" required>
+                    <option value="">Choisir une entreprise</option>
+                    <option th:each="choix : ${entreprises}" th:value="${choix.id}" th:text="${choix.nom}"
+                            th:selected="${choix.id == entrepriseId}"></option>
+                </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-secondary" th:href="@{index}">Annuler</a>
+        </form>
+    </div>
+</section>
+</body>
+</html>

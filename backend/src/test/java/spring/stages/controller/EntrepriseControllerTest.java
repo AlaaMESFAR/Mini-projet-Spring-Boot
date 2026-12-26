@@ -14,6 +14,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpSession;
 
+import spring.stages.model.Entreprise;
+
 public class EntrepriseControllerTest extends ControllerTest {
 
     private static final String BASE = "/admin/entreprises";
@@ -23,6 +25,22 @@ public class EntrepriseControllerTest extends ControllerTest {
     @BeforeEach
     public void ouvrirLaSession() throws Exception {
         admin = sessionAdmin();
+    }
+
+    @Test
+    public void lesPagesInexistantesMontrentUnePageExistante() throws Exception {
+        verifierPagesInexistantes(BASE, "Sofrecom");
+    }
+
+    @Test
+    public void supprimerLaDerniereLigneMontreLaPagePrecedente() throws Exception {
+        for (int i = 1; i <= 5; i++) {
+            entrepriseService.ajouter(new Entreprise("Entreprise" + i, "", "", ""));
+        }
+        Long id = entrepriseService.ajouter(new Entreprise("Zzz", "", "", "")).getId();
+        relireDepuisMySQL();
+
+        verifierSuppressionDerniereLigne(BASE, id, "Sofrecom");
     }
 
     @Test

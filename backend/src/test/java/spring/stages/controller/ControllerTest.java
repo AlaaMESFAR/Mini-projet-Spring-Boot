@@ -1,7 +1,9 @@
 package spring.stages.controller;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -63,5 +65,30 @@ public abstract class ControllerTest extends ServiceTest {
                         .andExpect(status().isForbidden());
             }
         }
+    }
+
+    // Page numbers that do not exist must show an existing page
+    protected void verifierPagesInexistantes(String base, String attendu) throws Exception {
+        MockHttpSession admin = sessionAdmin();
+        for (String page : new String[] { "-1", "50", "2147483647" }) {
+            mockMvc.perform(get(base + "/index?page=" + page).session(admin))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(containsString(attendu)));
+        }
+        mockMvc.perform(get(base + "/index?page=3&motCle=introuvable").session(admin))
+                .andExpect(status().isOk());
+    }
+
+    // The redirection after deleting the only item of the second page
+    protected void verifierSuppressionDerniereLigne(String base, Long id, String attendu) throws Exception {
+        MockHttpSession admin = sessionAdmin();
+        String retour = mockMvc.perform(post(base + "/delete").session(admin)
+                .param("id", "" + id).param("page", "1").param("motCle", ""))
+                .andReturn().getResponse().getRedirectedUrl();
+        relireDepuisMySQL();
+
+        mockMvc.perform(get(base + "/" + retour).session(admin))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(attendu)));
     }
 }

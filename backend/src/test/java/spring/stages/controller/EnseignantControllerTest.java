@@ -28,6 +28,31 @@ public class EnseignantControllerTest extends ControllerTest {
     }
 
     @Test
+    public void lesPagesInexistantesMontrentUnePageExistante() throws Exception {
+        verifierPagesInexistantes(BASE, "triki@test.tn");
+    }
+
+    @Test
+    public void supprimerLaDerniereLigneMontreLaPagePrecedente() throws Exception {
+        for (int i = 1; i <= 4; i++) {
+            creerEnseignant("prof" + i);
+        }
+        Long id = creerEnseignant("zzz").getId();
+        relireDepuisMySQL();
+
+        verifierSuppressionDerniereLigne(BASE, id, "triki@test.tn");
+    }
+
+    @Test
+    public void unAjoutSansUsernameMontreUneErreur() throws Exception {
+        mockMvc.perform(post(BASE + "/save").session(admin)
+                .param("nom", "Zied").param("prenom", "P").param("email", "zied@test.tn"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("sont obligatoires")));
+        assertEquals(2, compter("Enseignant"));
+    }
+
+    @Test
     public void reserveAladmin() throws Exception {
         verifierReserveAdmin(BASE);
     }

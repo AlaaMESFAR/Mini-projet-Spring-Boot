@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Stages</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <div class="d-flex justify-content-between mb-3">
+        <h3>Stages</h3>
+        <a class="btn btn-primary" th:href="@{form}">Ajouter un stage</a>
+    </div>
+
+    <form class="row g-2 mb-3" th:action="@{index}" method="get">
+        <div class="col-auto">
+            <input class="form-control" type="text" name="motCle" placeholder="Sujet" aria-label="Sujet" th:value="${motCle}"/>
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-secondary" type="submit">Chercher</button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Sujet</th>
+                <th>Étudiant</th>
+                <th>Entreprise</th>
+                <th>Enseignant</th>
+                <th>État</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="stage : ${pageStages.content}">
+                <td th:text="${stage.sujet}"></td>
+                <td th:text="${stage.etudiant.prenom + ' ' + stage.etudiant.nom}"></td>
+                <td th:text="${stage.entreprise.nom}"></td>
+                <td th:text="${stage.etudiant.enseignant != null} ? ${stage.etudiant.enseignant.prenom + ' ' + stage.etudiant.enseignant.nom} : 'Non affecté'"></td>
+                <td>
+                    <span class="badge bg-success" th:if="${stage.termine}">Terminé</span>
+                    <span class="badge bg-secondary" th:unless="${stage.termine}">En cours</span>
+                </td>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" th:href="@{edit(id=${stage.id})}">Modifier</a>
+                    <form class="d-inline" th:action="@{delete}" method="post"
+                          onsubmit="return confirm('Supprimer ce stage ? Ses étapes, réunions, observations et livrables seront aussi supprimés.')">
+                        <input type="hidden" name="id" th:value="${stage.id}"/>
+                        <input type="hidden" name="page" th:value="${pageCourante}"/>
+                        <input type="hidden" name="motCle" th:value="${motCle}"/>
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p th:if="${pageStages.empty}">Aucun stage</p>
+
+    <ul class="nav nav-pills" th:if="${pageStages.totalPages > 1}">
+        <li class="nav-item" th:each="p : ${#numbers.sequence(0, pageStages.totalPages - 1)}">
+            <a class="nav-link" th:classappend="${p == pageCourante} ? 'active'"
+               th:text="${p + 1}" th:href="@{index(page=${p}, motCle=${motCle})}"></a>
+        </li>
+    </ul>
+</section>
+</body>
+</html>

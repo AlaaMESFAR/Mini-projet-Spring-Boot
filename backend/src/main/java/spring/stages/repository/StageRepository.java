@@ -13,6 +13,8 @@ public interface StageRepository extends JpaRepository<Stage, Long> {
 
     Page<Stage> findBySujetLike(String motCle, Pageable pageable);
 
+    long countBySujetLike(String motCle);
+
     Optional<Stage> findByEtudiantUserUsername(String username);
 
     boolean existsByEtudiantId(Long etudiantId);
