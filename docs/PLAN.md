@@ -151,7 +151,11 @@ nginx returns `index.html` for unknown paths, so refreshing an Angular page such
 | `GET, POST /entreprises` and `GET, PUT, DELETE /entreprises/{id}` | `EntrepriseDTO` |
 | `PUT /etudiants/{id}/enseignant` | `AffectationDTO` → `EtudiantDTO` |
 | `GET, POST /stages` and `GET, PUT, DELETE /stages/{id}` | `StageDTO` |
+| `GET /etudiants/sans-stage`, `GET /enseignants/tous`, `GET /entreprises/tous` | Full lists for the `<select>` in Angular |
 | `GET /statistiques` | `StatistiquesDTO` |
+
+`GET /etudiants`, `/enseignants`, `/entreprises` and `/stages` accept `page` and `motCle`, and return a `PageDTO`.
+Status codes: 200 read and edit, 201 add, 204 delete, 400 invalid data or refused rule, 401 no valid token, 403 wrong role, 404 not found.
 
 **ENSEIGNANT: `/api/enseignant`**
 
@@ -181,7 +185,10 @@ nginx returns `index.html` for unknown paths, so refreshing an Angular page such
 |---|---|
 | `LoginDTO` | username, password |
 | `TokenDTO` | token, username, role |
-| `ErreurDTO` | status, message |
+| `ErreurDTO` | status, message, erreurs (list of `ErreurChampDTO`) |
+| `ErreurChampDTO` | champ, message |
+| `PageDTO` | content, page, totalPages |
+| `LigneStatistiqueDTO` | nom, nombre |
 | `EtudiantDTO` | id, nom, prenom, email, username, password, enseignantId, enseignantNom, stageId |
 | `EnseignantDTO` | id, nom, prenom, email, username, password |
 | `EntrepriseDTO` | id, nom, adresse, email, telephone |
