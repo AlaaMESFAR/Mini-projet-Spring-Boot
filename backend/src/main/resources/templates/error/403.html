@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Accès interdit</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <div class="card col-md-6 offset-md-3">
+        <div class="card-header">Accès interdit</div>
+        <div class="card-body">
+            <p>Vous n'avez pas le droit d'accéder à cette page ou à ces données.</p>
+            <a class="btn btn-primary" th:href="@{/accueil}">Retour à l'accueil</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>
