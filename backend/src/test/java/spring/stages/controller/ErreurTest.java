@@ -96,6 +96,8 @@ public class ErreurTest extends ControllerTest {
     @Test
     public void lesAutresErreursUtilisentLesMemesPages() throws Exception {
         verifierPage(erreurSpringBoot(404).accept(MediaType.TEXT_HTML), 404, "Page introuvable");
+        mockMvc.perform(erreurSpringBoot(404).accept(MediaType.TEXT_HTML))
+                .andExpect(content().string(containsString("Statistiques")));
         verifierPage(erreurSpringBoot(405).accept(MediaType.TEXT_HTML), 405, "Action impossible");
         verifierPage(erreurSpringBoot(500).accept(MediaType.TEXT_HTML), 500, "Erreur interne");
         mockMvc.perform(erreurSpringBoot(404).accept(MediaType.APPLICATION_JSON))
