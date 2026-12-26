@@ -50,6 +50,20 @@ public class UserServiceImpl implements IUserService {
     }
 
     @Override
+    public void creerRole(String nomRole, String description) {
+        if (!roleRepos.existsById(nomRole)) {
+            roleRepos.save(new Role(nomRole, description));
+        }
+    }
+
+    @Override
+    public void creerAdmin(String username, String motDePasse) {
+        if (!userRepos.existsById(username)) {
+            userRepos.save(creerCompte(username, motDePasse, "ADMIN"));
+        }
+    }
+
+    @Override
     public void changerMotDePasse(User user, String motDePasse) {
         if (!estVide(motDePasse)) {
             user.setPassword(crypter(motDePasse));
