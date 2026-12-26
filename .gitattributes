@@ -1,0 +1,3 @@
+# The Maven script must keep Linux line endings to run inside Docker
+mvnw text eol=lf
+*.cmd text eol=crlf

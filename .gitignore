@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Maven
+target/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# IDE
+.idea/
+*.iml
+.vscode/
