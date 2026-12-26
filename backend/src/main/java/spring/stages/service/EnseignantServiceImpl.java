@@ -51,6 +51,7 @@ public class EnseignantServiceImpl implements IEnseignantService {
     @Override
     public Enseignant ajouter(Enseignant donnees, String username, String motDePasse) {
         User user = userService.creerCompte(username, motDePasse, "ENSEIGNANT");
+        userService.verifierEmailLibre(donnees.getEmail(), username);
         Enseignant enseignant = new Enseignant(donnees.getNom(), donnees.getPrenom(), donnees.getEmail(), user);
         return enseignantRepos.save(enseignant);
     }
@@ -58,6 +59,7 @@ public class EnseignantServiceImpl implements IEnseignantService {
     @Override
     public Enseignant modifier(Long id, Enseignant donnees, String motDePasse) {
         Enseignant enseignant = trouver(id);
+        userService.verifierEmailLibre(donnees.getEmail(), enseignant.getUser().getUsername());
         enseignant.setNom(donnees.getNom());
         enseignant.setPrenom(donnees.getPrenom());
         enseignant.setEmail(donnees.getEmail());

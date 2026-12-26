@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Entreprises</title>
+</head>
+<body>
+<section class="container spacer" layout:fragment="content">
+    <div class="d-flex justify-content-between mb-3">
+        <h3>Entreprises</h3>
+        <a class="btn btn-primary" th:href="@{form}">Ajouter une entreprise</a>
+    </div>
+
+    <form class="row g-2 mb-3" th:action="@{index}" method="get">
+        <div class="col-auto">
+            <input class="form-control" type="text" name="motCle" placeholder="Nom" aria-label="Nom" th:value="${motCle}"/>
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-secondary" type="submit">Chercher</button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Adresse</th>
+                <th>Email</th>
+                <th>Téléphone</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="entreprise : ${pageEntreprises.content}">
+                <td th:text="${entreprise.nom}"></td>
+                <td th:text="${entreprise.adresse}"></td>
+                <td th:text="${entreprise.email}"></td>
+                <td th:text="${entreprise.telephone}"></td>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" th:href="@{edit(id=${entreprise.id})}">Modifier</a>
+                    <form class="d-inline" th:action="@{delete}" method="post"
+                          onsubmit="return confirm('Supprimer l\'entreprise ?')">
+                        <input type="hidden" name="id" th:value="${entreprise.id}"/>
+                        <input type="hidden" name="page" th:value="${pageCourante}"/>
+                        <input type="hidden" name="motCle" th:value="${motCle}"/>
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p th:if="${pageEntreprises.empty}">Aucune entreprise</p>
+
+    <ul class="nav nav-pills" th:if="${pageEntreprises.totalPages > 1}">
+        <li class="nav-item" th:each="p : ${#numbers.sequence(0, pageEntreprises.totalPages - 1)}">
+            <a class="nav-link" th:classappend="${p == pageCourante} ? 'active'"
+               th:text="${p + 1}" th:href="@{index(page=${p}, motCle=${motCle})}"></a>
+        </li>
+    </ul>
+</section>
+</body>
+</html>

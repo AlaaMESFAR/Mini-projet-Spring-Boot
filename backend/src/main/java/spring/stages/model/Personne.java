@@ -1,10 +1,12 @@
 package spring.stages.model;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import jakarta.persistence.OneToOne;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -26,10 +28,12 @@ public abstract class Personne {
 
     @NotBlank
     @Email
+    @Column(unique = true)
     @Size(max = 100)
     private String email;
 
     // The account is created and deleted together with the person
+    @Valid
     @OneToOne(optional = false, cascade = CascadeType.ALL)
     private User user;
 

@@ -15,4 +15,7 @@ public interface EtudiantRepository extends JpaRepository<Etudiant, Long> {
     List<Etudiant> findByEnseignantUserUsername(String username);
 
     boolean existsByEnseignantId(Long enseignantId);
+
+    // Is this email used by someone other than this user?
+    boolean existsByEmailAndUserUsernameNot(String email, String username);
 }

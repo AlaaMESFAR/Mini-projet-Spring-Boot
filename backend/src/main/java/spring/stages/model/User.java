@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 @Entity
@@ -16,6 +17,7 @@ import jakarta.validation.constraints.Size;
 public class User {
 
     @Id
+    @NotBlank
     @Size(max = 50)
     private String username;
 

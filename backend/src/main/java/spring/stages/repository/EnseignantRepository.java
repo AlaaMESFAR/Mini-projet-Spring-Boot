@@ -18,4 +18,7 @@ public interface EnseignantRepository extends JpaRepository<Enseignant, Long> {
             + " left join Etudiant et on et.enseignant = en"
             + " group by en.id, en.prenom, en.nom order by en.nom")
     List<Object[]> compterEtudiantsParEnseignant();
+
+    // Is this email used by someone other than this user?
+    boolean existsByEmailAndUserUsernameNot(String email, String username);
 }
