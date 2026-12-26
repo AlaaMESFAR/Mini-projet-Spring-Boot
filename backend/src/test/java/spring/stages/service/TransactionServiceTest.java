@@ -1,6 +1,7 @@
 package spring.stages.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Date;
 
@@ -9,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
+import spring.stages.exception.RegleMetierException;
 import spring.stages.model.Enseignant;
 import spring.stages.model.Entreprise;
 import spring.stages.model.Etudiant;
@@ -66,5 +68,20 @@ public class TransactionServiceTest {
         entrepriseService.supprimer(entrepriseId);
         roleRepos.deleteAll();
         assertEquals(0, stageService.listerTous().size());
+    }
+
+    // The name is changed first, then the password is refused: the name must come back
+    @Test
+    public void uneExceptionAnnuleLesChangements() {
+        roleRepos.save(new Role("ETUDIANT", ""));
+        Long id = etudiantService.ajouter(
+                new Etudiant("Nour", "P", "n@test.tn", null), "nour", "secret").getId();
+
+        assertThrows(RegleMetierException.class, () -> etudiantService.modifier(
+                id, new Etudiant("Change", "P", "n@test.tn", null), "a".repeat(73)));
+
+        assertEquals("Nour", etudiantService.trouver(id).getNom());
+        etudiantService.supprimer(id);
+        roleRepos.deleteAll();
     }
 }
