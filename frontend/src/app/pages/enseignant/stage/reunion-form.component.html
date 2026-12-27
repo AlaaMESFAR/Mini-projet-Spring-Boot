@@ -1,0 +1,53 @@
+<div class="card col-md-6 offset-md-3">
+  <div class="card-header">
+    {{ id === null ? 'Ajouter une réunion' : 'Modifier une réunion' }}
+    @if (pret()) {
+      : {{ etudiantNom() }}
+    }
+  </div>
+  <div class="card-body">
+    @if (erreur()) {
+      <div class="alert alert-danger">{{ erreur() }}</div>
+    }
+    @if (pret()) {
+      <form [formGroup]="formulaire" (ngSubmit)="enregistrer()">
+        <div class="mb-3">
+          <label class="form-label" for="date">Date</label>
+          <input
+            class="form-control"
+            type="date"
+            max="9999-12-31"
+            id="date"
+            formControlName="date"
+          />
+          <span class="red">{{ erreurDe('date') }}</span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="sujet">Sujet</label>
+          <input class="form-control" type="text" id="sujet" formControlName="sujet" />
+          <span class="red">{{ erreurDe('sujet') }}</span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="compteRendu">Compte rendu</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            id="compteRendu"
+            formControlName="compteRendu"
+          ></textarea>
+          <span class="red">{{ erreurDe('compteRendu') }}</span>
+        </div>
+        <button class="btn btn-primary me-1" type="submit" [disabled]="enCours()">
+          Enregistrer
+        </button>
+        <a class="btn btn-secondary" [routerLink]="['/enseignant/stages', stageId]">Annuler</a>
+      </form>
+    } @else if (erreur()) {
+      <a class="btn btn-secondary" [routerLink]="['/enseignant/stages', stageId]"
+        >Retour au stage</a
+      >
+    } @else {
+      <p>Chargement...</p>
+    }
+  </div>
+</div>

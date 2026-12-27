@@ -13,8 +13,15 @@ import { EnseignantsComponent } from './pages/admin/enseignants/enseignants.comp
 import { EntrepriseFormComponent } from './pages/admin/entreprises/entreprise-form.component';
 import { EntreprisesComponent } from './pages/admin/entreprises/entreprises.component';
 import { AccueilEnseignantComponent } from './pages/enseignant/accueil-enseignant.component';
+import { MesEtudiantsComponent } from './pages/enseignant/etudiants/mes-etudiants.component';
+import { ObservationFormComponent } from './pages/enseignant/stage/observation-form.component';
+import { ReunionFormComponent } from './pages/enseignant/stage/reunion-form.component';
+import { StageEnseignantComponent } from './pages/enseignant/stage/stage-enseignant.component';
 import { ErreurComponent } from './pages/erreur/erreur.component';
 import { AccueilEtudiantComponent } from './pages/etudiant/accueil-etudiant.component';
+import { EtapeFormComponent } from './pages/etudiant/stage/etape-form.component';
+import { LivrableFormComponent } from './pages/etudiant/stage/livrable-form.component';
+import { MonStageComponent } from './pages/etudiant/stage/mon-stage.component';
 import { LoginComponent } from './pages/login/login.component';
 import { authGuard } from './security/auth.guard';
 import { AuthService } from './services/auth.service';
@@ -76,6 +83,23 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'accueil' },
       { path: 'accueil', component: AccueilEnseignantComponent, title: 'Espace enseignant' },
+      { path: 'etudiants', component: MesEtudiantsComponent, title: 'Mes étudiants' },
+      { path: 'stages/:id', component: StageEnseignantComponent, title: 'Stage' },
+      {
+        path: 'stages/:stageId/reunions/ajouter',
+        component: ReunionFormComponent,
+        title: 'Ajouter une réunion',
+      },
+      {
+        path: 'stages/:stageId/reunions/:id/modifier',
+        component: ReunionFormComponent,
+        title: 'Modifier une réunion',
+      },
+      {
+        path: 'stages/:stageId/observations/ajouter',
+        component: ObservationFormComponent,
+        title: 'Ajouter une observation',
+      },
     ],
   },
   {
@@ -85,6 +109,13 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'accueil' },
       { path: 'accueil', component: AccueilEtudiantComponent, title: 'Espace étudiant' },
+      { path: 'stage', component: MonStageComponent, title: 'Mon stage' },
+      { path: 'stage/etapes/:id', component: EtapeFormComponent, title: "Déclarer l'avancement" },
+      {
+        path: 'stage/livrables/ajouter',
+        component: LivrableFormComponent,
+        title: 'Déposer un livrable',
+      },
     ],
   },
   {

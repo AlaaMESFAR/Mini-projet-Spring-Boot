@@ -1,0 +1,42 @@
+<div class="card col-md-6 offset-md-3">
+  <div class="card-header">
+    Ajouter une observation
+    @if (pret()) {
+      : {{ etudiantNom() }}
+    }
+  </div>
+  <div class="card-body">
+    @if (erreur()) {
+      <div class="alert alert-danger">{{ erreur() }}</div>
+    }
+    @if (pret()) {
+      <form [formGroup]="formulaire" (ngSubmit)="enregistrer()">
+        <div class="mb-3">
+          <label class="form-label" for="contenu">Observation</label>
+          <textarea class="form-control" rows="3" id="contenu" formControlName="contenu"></textarea>
+          <span class="red">{{ erreurDe('contenu') }}</span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="recommandation">Recommandation</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            id="recommandation"
+            formControlName="recommandation"
+          ></textarea>
+          <span class="red">{{ erreurDe('recommandation') }}</span>
+        </div>
+        <button class="btn btn-primary me-1" type="submit" [disabled]="enCours()">
+          Enregistrer
+        </button>
+        <a class="btn btn-secondary" [routerLink]="['/enseignant/stages', stageId]">Annuler</a>
+      </form>
+    } @else if (erreur()) {
+      <a class="btn btn-secondary" [routerLink]="['/enseignant/stages', stageId]"
+        >Retour au stage</a
+      >
+    } @else {
+      <p>Chargement...</p>
+    }
+  </div>
+</div>

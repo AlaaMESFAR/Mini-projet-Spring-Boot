@@ -1,0 +1,47 @@
+<div class="card col-md-6 offset-md-3">
+  <div class="card-header">
+    Avancement
+    @if (pret()) {
+      : {{ libelle() }}
+    }
+  </div>
+  <div class="card-body">
+    @if (erreur()) {
+      <div class="alert alert-danger">{{ erreur() }}</div>
+    }
+    @if (pret()) {
+      <form [formGroup]="formulaire" (ngSubmit)="enregistrer()">
+        <div class="mb-3">
+          <label class="form-label" for="pourcentage">Pourcentage</label>
+          <input
+            class="form-control"
+            type="number"
+            min="0"
+            max="100"
+            id="pourcentage"
+            formControlName="pourcentage"
+          />
+          <span class="red">{{ erreurDe('pourcentage') }}</span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="commentaire">Commentaire</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            id="commentaire"
+            formControlName="commentaire"
+          ></textarea>
+          <span class="red">{{ erreurDe('commentaire') }}</span>
+        </div>
+        <button class="btn btn-primary me-1" type="submit" [disabled]="enCours()">
+          Enregistrer
+        </button>
+        <a class="btn btn-secondary" routerLink="/etudiant/stage">Annuler</a>
+      </form>
+    } @else if (erreur()) {
+      <a class="btn btn-secondary" routerLink="/etudiant/stage">Retour au stage</a>
+    } @else {
+      <p>Chargement...</p>
+    }
+  </div>
+</div>

@@ -7,8 +7,8 @@ import { AuthService } from './services/auth.service';
 
 const LIENS: Record<Role, string[]> = {
   ADMIN: ['Administration', 'Étudiants', 'Enseignants', 'Entreprises', 'Stages', 'Statistiques'],
-  ENSEIGNANT: ['Espace enseignant'],
-  ETUDIANT: ['Espace étudiant'],
+  ENSEIGNANT: ['Espace enseignant', 'Mes étudiants'],
+  ETUDIANT: ['Espace étudiant', 'Mon stage'],
 };
 
 describe('App', () => {
