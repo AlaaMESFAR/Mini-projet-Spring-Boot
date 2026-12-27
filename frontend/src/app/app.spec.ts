@@ -5,10 +5,10 @@ import { appConfig } from './app.config';
 import { Role } from './models/auth';
 import { AuthService } from './services/auth.service';
 
-const LIENS: Record<Role, string> = {
-  ADMIN: 'Administration',
-  ENSEIGNANT: 'Espace enseignant',
-  ETUDIANT: 'Espace étudiant',
+const LIENS: Record<Role, string[]> = {
+  ADMIN: ['Administration', 'Étudiants', 'Enseignants', 'Entreprises'],
+  ENSEIGNANT: ['Espace enseignant'],
+  ETUDIANT: ['Espace étudiant'],
 };
 
 describe('App', () => {
@@ -29,7 +29,7 @@ describe('App', () => {
       TestBed.inject(AuthService).session.set({ token: 'faux-token', username: 'x', role });
       await fixture.whenStable();
       const liens = [...fixture.nativeElement.querySelectorAll('nav a')].map((a) => a.textContent);
-      expect(liens).toEqual([LIENS[role]]);
+      expect(liens).toEqual(LIENS[role]);
     }
   });
 });

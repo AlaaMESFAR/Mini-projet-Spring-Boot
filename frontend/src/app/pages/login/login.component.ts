@@ -16,7 +16,7 @@ export class LoginComponent {
   private readonly router = inject(Router);
 
   // Why the user is here: "deconnexion", "expiration", or null
-  readonly raison = inject(ActivatedRoute).snapshot.queryParamMap.get('raison');
+  readonly raison = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('raison'));
   readonly erreur = signal('');
   readonly enCours = signal(false);
 
@@ -26,6 +26,9 @@ export class LoginComponent {
   });
 
   seConnecter(): void {
+    // A new try: the old messages disappear
+    this.raison.set(null);
+    this.erreur.set('');
     this.enCours.set(true);
     this.auth.login(this.formulaire.getRawValue()).subscribe({
       next: () => this.router.navigateByUrl(this.auth.accueil()),

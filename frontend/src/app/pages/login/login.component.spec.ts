@@ -49,6 +49,17 @@ describe('LoginComponent', () => {
     expect(bouton().disabled).toBe(false);
   });
 
+  it('clears the previous error before a new try', async () => {
+    (await envoyer()).error(new ProgressEvent('error'));
+    await harness.fixture.whenStable();
+    expect(harness.routeNativeElement!.querySelector('.alert')).not.toBeNull();
+
+    bouton().click();
+    await harness.fixture.whenStable();
+    expect(harness.routeNativeElement!.querySelector('.alert')).toBeNull();
+    http.expectOne(LOGIN_URL);
+  });
+
   it('says that the server does not answer', async () => {
     (await envoyer()).error(new ProgressEvent('error'));
     await harness.fixture.whenStable();

@@ -2,6 +2,13 @@ import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 
 import { AccueilAdminComponent } from './pages/admin/accueil-admin.component';
+import { AffectationComponent } from './pages/admin/etudiants/affectation.component';
+import { EtudiantFormComponent } from './pages/admin/etudiants/etudiant-form.component';
+import { EtudiantsComponent } from './pages/admin/etudiants/etudiants.component';
+import { EnseignantFormComponent } from './pages/admin/enseignants/enseignant-form.component';
+import { EnseignantsComponent } from './pages/admin/enseignants/enseignants.component';
+import { EntrepriseFormComponent } from './pages/admin/entreprises/entreprise-form.component';
+import { EntreprisesComponent } from './pages/admin/entreprises/entreprises.component';
 import { AccueilEnseignantComponent } from './pages/enseignant/accueil-enseignant.component';
 import { ErreurComponent } from './pages/erreur/erreur.component';
 import { AccueilEtudiantComponent } from './pages/etudiant/accueil-etudiant.component';
@@ -19,6 +26,40 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'accueil' },
       { path: 'accueil', component: AccueilAdminComponent, title: 'Espace administrateur' },
+      { path: 'etudiants', component: EtudiantsComponent, title: 'Étudiants' },
+      { path: 'etudiants/ajouter', component: EtudiantFormComponent, title: 'Ajouter un étudiant' },
+      {
+        path: 'etudiants/:id/modifier',
+        component: EtudiantFormComponent,
+        title: 'Modifier un étudiant',
+      },
+      {
+        path: 'etudiants/:id/affectation',
+        component: AffectationComponent,
+        title: 'Affecter un enseignant',
+      },
+      { path: 'enseignants', component: EnseignantsComponent, title: 'Enseignants' },
+      {
+        path: 'enseignants/ajouter',
+        component: EnseignantFormComponent,
+        title: 'Ajouter un enseignant',
+      },
+      {
+        path: 'enseignants/:id/modifier',
+        component: EnseignantFormComponent,
+        title: 'Modifier un enseignant',
+      },
+      { path: 'entreprises', component: EntreprisesComponent, title: 'Entreprises' },
+      {
+        path: 'entreprises/ajouter',
+        component: EntrepriseFormComponent,
+        title: 'Ajouter une entreprise',
+      },
+      {
+        path: 'entreprises/:id/modifier',
+        component: EntrepriseFormComponent,
+        title: 'Modifier une entreprise',
+      },
     ],
   },
   {

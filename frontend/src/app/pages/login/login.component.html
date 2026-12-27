@@ -5,9 +5,9 @@
       <div class="card-body">
         @if (erreur()) {
           <div class="alert alert-danger">{{ erreur() }}</div>
-        } @else if (raison === 'expiration') {
+        } @else if (raison() === 'expiration') {
           <div class="alert alert-warning">Session expirée</div>
-        } @else if (raison === 'deconnexion') {
+        } @else if (raison() === 'deconnexion') {
           <div class="alert alert-success">Vous êtes déconnecté</div>
         }
         <form [formGroup]="formulaire" (ngSubmit)="seConnecter()">
