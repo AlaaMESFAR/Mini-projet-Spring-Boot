@@ -1,0 +1,116 @@
+classDiagram
+    direction LR
+    class EtudiantController {
+        <<Controller>>
+        -IEnseignantService enseignantService
+        +index() form() save()
+        +edit() update() delete()
+        +affectation() affecter()
+    }
+    class EnseignantController {
+        <<Controller>>
+        +index() form() save()
+        +edit() update() delete()
+    }
+    class EntrepriseController {
+        <<Controller>>
+        +index() form() save()
+        +edit() update() delete()
+    }
+    class StageController {
+        <<Controller>>
+        -IEtudiantService etudiantService
+        -IEntrepriseService entrepriseService
+        +index() form() save()
+        +edit() update() delete()
+    }
+    class StatistiqueController {
+        <<Controller>>
+        +index()
+    }
+    class SuiviController {
+        <<Controller>>
+        -IEtudiantService etudiantService
+        -IStageService stageService
+        -IEtapeService etapeService
+        -ILivrableService livrableService
+        -IReunionService reunionService
+        +mesEtudiants()
+        +stageDunEtudiant()
+        +monStage()
+    }
+    class EtapeController {
+        <<Controller>>
+        +edit() update() valider()
+    }
+    class LivrableController {
+        <<Controller>>
+        -IStageService stageService
+        +form() save()
+    }
+    class ReunionController {
+        <<Controller>>
+        -IStageService stageService
+        +form() save()
+        +edit() update() delete()
+    }
+    class ObservationController {
+        <<Controller>>
+        -IStageService stageService
+        +form() save()
+    }
+    class IEnseignantService {
+        <<interface>>
+    }
+    class IEntrepriseService {
+        <<interface>>
+    }
+    class IEtudiantService {
+        <<interface>>
+    }
+    class IStatistiqueService {
+        <<interface>>
+    }
+    class IStageService {
+        <<interface>>
+    }
+    class IEtapeService {
+        <<interface>>
+    }
+    class ILivrableService {
+        <<interface>>
+    }
+    class IReunionService {
+        <<interface>>
+    }
+    class IObservationService {
+        <<interface>>
+    }
+    IEtudiantService <-- EtudiantController
+    IEnseignantService <-- EnseignantController
+    IEntrepriseService <-- EntrepriseController
+    IStageService <-- StageController
+    IStatistiqueService <-- StatistiqueController
+    IObservationService <-- SuiviController
+    EtapeController --> IEtapeService
+    LivrableController --> ILivrableService
+    ReunionController --> IReunionService
+    ObservationController --> IObservationService
+    class AccueilController {
+        <<Controller>>
+        +accueil() accueilAdmin()
+        +accueilEnseignant()
+        +accueilEtudiant()
+    }
+    class ErreurAdvice {
+        <<ControllerAdvice>>
+        +demandeIncorrecte()
+        +accesInterdit()
+        +introuvable()
+        +erreurInterne()
+    }
+    class MenuAdvice {
+        <<ControllerAdvice>>
+        +ajouterRole()
+    }
+    ErreurAdvice --> MenuAdvice

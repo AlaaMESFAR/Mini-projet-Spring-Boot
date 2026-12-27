@@ -1,0 +1,67 @@
+classDiagram
+    direction LR
+    class EtapeDTO {
+        -Long id
+        -String libelle
+        -Integer pourcentage
+        -String commentaire
+        -boolean validee
+        +depuis()
+    }
+    class ReunionDTO {
+        -Long id
+        -LocalDate date
+        -String sujet
+        -String compteRendu
+        +depuis() versEntite()
+    }
+    class ObservationDTO {
+        -Long id
+        -LocalDate date
+        -String contenu
+        -String recommandation
+        +depuis() versEntite()
+    }
+    class LivrableDTO {
+        -Long id
+        -String titre
+        -String description
+        -String lien
+        -LocalDate dateDepot
+        +depuis() versEntite()
+    }
+    class Etape {
+        <<Entity>>
+    }
+    class Reunion {
+        <<Entity>>
+    }
+    class Observation {
+        <<Entity>>
+    }
+    class Livrable {
+        <<Entity>>
+    }
+    class LoginDTO {
+        -String username
+        -String password
+    }
+    class TokenDTO {
+        -String token
+        -String username
+        -String role
+    }
+    class ErreurDTO {
+        -int status
+        -String message
+        -List~ErreurChampDTO~ erreurs
+    }
+    class ErreurChampDTO {
+        -String champ
+        -String message
+    }
+    EtapeDTO ..> Etape
+    ReunionDTO ..> Reunion
+    ObservationDTO ..> Observation
+    LivrableDTO ..> Livrable
+    ErreurDTO o-- ErreurChampDTO

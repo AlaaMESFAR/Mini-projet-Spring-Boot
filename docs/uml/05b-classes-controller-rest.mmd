@@ -1,0 +1,120 @@
+classDiagram
+    direction LR
+    class AuthController {
+        <<RestController>>
+        +login()
+    }
+    class EtudiantRESTController {
+        <<RestController>>
+        +lister() listerSansStage()
+        +trouver() ajouter()
+        +modifier() supprimer()
+        +affecter()
+    }
+    class EnseignantRESTController {
+        <<RestController>>
+        +lister() listerTous()
+        +trouver() ajouter()
+        +modifier() supprimer()
+    }
+    class EntrepriseRESTController {
+        <<RestController>>
+        +lister() listerTous()
+        +trouver() ajouter()
+        +modifier() supprimer()
+    }
+    class StageRESTController {
+        <<RestController>>
+        +lister() trouver()
+        +ajouter() modifier()
+        +supprimer()
+    }
+    class StatistiqueRESTController {
+        <<RestController>>
+        +afficher()
+    }
+    class SuiviRESTController {
+        <<RestController>>
+        +mesEtudiants()
+        +stageDunEtudiant()
+        +monStage()
+    }
+    class EtapeRESTController {
+        <<RestController>>
+        +listerPourEnseignant()
+        +valider()
+        +listerPourEtudiant()
+        +declarerAvancement()
+    }
+    class LivrableRESTController {
+        <<RestController>>
+        +listerPourEnseignant()
+        +listerPourEtudiant()
+        +ajouter()
+    }
+    class ReunionRESTController {
+        <<RestController>>
+        +lister() ajouter()
+        +modifier() supprimer()
+    }
+    class ObservationRESTController {
+        <<RestController>>
+        +listerPourEnseignant()
+        +ajouter()
+        +listerPourEtudiant()
+    }
+    class IAuthService {
+        <<interface>>
+    }
+    class IEnseignantService {
+        <<interface>>
+    }
+    class IEntrepriseService {
+        <<interface>>
+    }
+    class IStatistiqueService {
+        <<interface>>
+    }
+    class IEtudiantService {
+        <<interface>>
+    }
+    class IStageService {
+        <<interface>>
+    }
+    class IEtapeService {
+        <<interface>>
+    }
+    class ILivrableService {
+        <<interface>>
+    }
+    class IReunionService {
+        <<interface>>
+    }
+    class IObservationService {
+        <<interface>>
+    }
+    IAuthService <-- AuthController
+    IEtudiantService <-- EtudiantRESTController
+    IEnseignantService <-- EnseignantRESTController
+    IEntrepriseService <-- EntrepriseRESTController
+    IStageService <-- StageRESTController
+    IStatistiqueService <-- StatistiqueRESTController
+    SuiviRESTController --> IEtudiantService
+    SuiviRESTController --> IStageService
+    EtapeRESTController --> IEtapeService
+    LivrableRESTController --> ILivrableService
+    ReunionRESTController --> IReunionService
+    ObservationRESTController --> IObservationService
+    class ErreurRESTAdvice {
+        <<RestControllerAdvice>>
+        +regleMetier() accesInterdit()
+        +introuvable() donneesInvalides()
+    }
+    class ErreurDTO
+    ErreurRESTAdvice ..> ErreurDTO
+    class ErreurURLAdvice {
+        <<RestControllerAdvice>>
+        +adresseInconnue()
+        +mauvaiseMethode()
+    }
+    ErreurDTO <.. ErreurURLAdvice

@@ -1,0 +1,27 @@
+%% Fleche en pointilles : le paquetage de depart utilise (importe) le paquetage d'arrivee
+flowchart TB
+    subgraph racine["«package» spring.stages"]
+        direction TB
+        controller["<b>controller</b><br/>pages Thymeleaf (SSR)"]
+        rest["<b>rest</b><br/>API REST en JSON (CSR)"]
+        dto["<b>dto</b><br/>format JSON de l'API"]
+        service["<b>service</b><br/>règles métier et accès"]
+        security["<b>security</b><br/>session, JWT, CORS"]
+        repository["<b>repository</b><br/>accès à la base de données"]
+        exception["<b>exception</b><br/>erreurs métier"]
+        model["<b>model</b><br/>entités JPA"]
+    end
+    controller ==> service
+    rest ==> service
+    service ==> repository
+    repository ==> model
+    rest -.-> dto
+    dto -.-> model
+    controller -.-> model
+    rest -.-> model
+    service -.-> model
+    service -.-> security
+    security -.-> dto
+    controller -.-> exception
+    rest -.-> exception
+    service -.-> exception

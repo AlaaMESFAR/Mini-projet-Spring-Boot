@@ -1,0 +1,38 @@
+sequenceDiagram
+    actor E as Étudiant
+    box Navigateur (Angular)
+    participant F as EtapeForm<br/>Component
+    participant A as Etudiant<br/>Service
+    participant I as auth<br/>Interceptor
+    end
+    box Serveur (Spring Boot)
+    participant J as JwtToken<br/>Filter
+    participant C as EtapeREST<br/>Controller
+    participant S as Etape<br/>ServiceImpl
+    participant R as Etape<br/>Repository
+    end
+    E->>F: saisit 60 %,<br/>« Enregistrer »
+    Note over F: vérifie : entier,<br/>de 0 à 100
+    F->>A: declarer<br/>Avancement<br/>(id, donnees)
+    A->>I: HttpClient<br/>.put(...)
+    Note over I: ajoute l'en-tête<br/>Authorization:<br/>Bearer jeton
+    I->>J: PUT /api/etudiant<br/>/etapes/{id}<br/>JSON + jeton
+    Note over J: vérifie signature<br/>et durée du jeton
+    alt jeton absent, faux ou expiré
+        J-->>I: 401, erreur en JSON
+        Note over I: ferme la session,<br/>ouvre /login
+    else jeton valide
+        J->>C: rôle ETUDIANT<br/>vérifié
+        Note over C: @Valid<br/>EtapeDTO
+        C->>S: declarer<br/>Avancement<br/>(..., username)
+        S->>R: findById(id)
+        R-->>S: etape
+        Note over S: vérifie : étape de<br/>son stage, non<br/>validée, 0 à 100
+        S->>R: save(etape)
+        S-->>C: etape
+        C-->>I: 200, EtapeDTO en JSON
+        I-->>A: réponse
+        A-->>F: Etape
+        Note over F: ouvre /etudiant/stage,<br/>qui relit les données
+        F-->>E: « Avancement<br/>enregistré »
+    end

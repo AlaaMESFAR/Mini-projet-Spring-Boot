@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph nav["Navigateur web"]
+        direction LR
+        ng["«artifact»<br/>Application Angular<br/>exécutée ici (CSR)"]
+        pages["«artifact»<br/>Pages HTML reçues<br/>(Thymeleaf)"]
+    end
+    subgraph docker["Docker"]
+        direction TB
+        subgraph front["«container» frontend"]
+            fichiers["nginx 1.30.9<br/>«artifact»<br/>fichiers Angular<br/>(HTML, JS, CSS)"]
+        end
+        subgraph back["«container» backend"]
+            jar["Java 17<br/>«artifact» app.jar<br/>Spring Boot : pages<br/>Thymeleaf et API REST"]
+        end
+        subgraph base["«container» db"]
+            bdd[("MySQL 8.4<br/>gestion_stages")]
+        end
+        volume[("«volume»<br/>db_data")]
+    end
+    ng -- "HTTP, port 4200 vers 80<br/>télécharge les fichiers" --> front
+    ng -- "HTTP, port 8080, /api<br/>JSON et jeton JWT" --> back
+    pages -- "HTTP, port 8080<br/>cookie de session" --> back
+    back -- "JDBC, port 3306" --> base
+    base -- "enregistre les données" --> volume
