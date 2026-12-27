@@ -15,5 +15,34 @@ services:
       timeout: 3s
       retries: 20
 
+  backend:
+    build: ./backend
+    environment:
+      # "db" is the name of the MySQL service. This replaces the address of application.properties.
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/gestion_stages?createDatabaseIfNotExist=true
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      # Without it, the date of the day would be wrong between midnight and 1 a.m.
+      TZ: Africa/Tunis
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/login"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:4200:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
 volumes:
   db_data:
