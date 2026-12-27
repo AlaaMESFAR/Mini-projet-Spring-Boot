@@ -12,8 +12,8 @@ Technologies: Java 17, Spring Boot 3.5.5, MySQL 8.4, Angular 22, Bootstrap 5.3.3
 
 ## Requirements
 
-- With Docker: Docker Desktop only.
-- Without Docker: Java 17 and Node.js 24. MySQL still runs in Docker.
+- With Docker: Git and Docker Desktop.
+- Without Docker: also Java 17 and Node.js 24. MySQL still runs in Docker.
 - Ports 3306, 8080 and 4200 must be free.
 
 The commands are for PowerShell on Windows.
