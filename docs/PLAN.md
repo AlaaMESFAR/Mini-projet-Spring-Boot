@@ -5,34 +5,34 @@ Approved plan. References: `Mini-projet-Spring-Boot.pdf` (requirements) and the 
 ## 1. Requirements checklist
 
 **Administrateur**
-- [ ] A1. Manage students and teachers
-- [ ] A2. Manage host companies
-- [ ] A3. Assign a teacher to a student
-- [ ] A4. View internships and statistics
+- [x] A1. Manage students and teachers
+- [x] A2. Manage host companies
+- [x] A3. Assign a teacher to a student
+- [x] A4. View internships and statistics
 
 **Enseignant**
-- [ ] E1. View assigned students
-- [ ] E2. Manage follow-up meetings
-- [ ] E3. Add observations and recommendations
-- [ ] E4. Validate progress steps
+- [x] E1. View assigned students
+- [x] E2. Manage follow-up meetings
+- [x] E3. Add observations and recommendations
+- [x] E4. Validate progress steps
 
 **Étudiant**
-- [ ] S1. View their internship
-- [ ] S2. Declare progress
-- [ ] S3. Submit deliverable information or links
-- [ ] S4. View the teacher's observations
+- [x] S1. View their internship
+- [x] S2. Declare progress
+- [x] S3. Submit deliverable information or links
+- [x] S4. View the teacher's observations
 
 **Technical**
-- [ ] T1. Spring Boot, Spring MVC, Spring Data JPA, Thymeleaf (SSR)
-- [ ] T2. REST API with DTOs
-- [ ] T3. CSR interface (Angular)
-- [ ] T4. Layers and coherent packages
-- [ ] T5. Validation and error handling
-- [ ] T6. Persistence tests
-- [ ] T7. Docker and Docker Compose
+- [x] T1. Spring Boot, Spring MVC, Spring Data JPA, Thymeleaf (SSR)
+- [x] T2. REST API with DTOs
+- [x] T3. CSR interface (Angular)
+- [x] T4. Layers and coherent packages
+- [x] T5. Validation and error handling
+- [x] T6. Persistence tests
+- [x] T7. Docker and Docker Compose
 
 **Deliverables**
-- [ ] D1. GitHub work with branches (no Pull Requests: Ala works alone)
+- [ ] D1. GitHub work with branches. Partly done: only step 15 uses a Pull Request, and Ala works alone instead of a team of three
 - [ ] D2. Report (15–20 pages) with commented UML diagrams
 - [ ] D3. Source code
 - [ ] D4. Video
@@ -68,8 +68,9 @@ Where the ateliers differ:
 
 ```text
 mini-projet/
-├─ docker-compose.yml, .env.example, CLAUDE.md
+├─ docker-compose.yml, .env.example, README.md, CLAUDE.md
 ├─ docs/                       PLAN.md, UML, report outline
+├─ demo/                       donnees-demo.ps1: demo data, outside the application
 ├─ backend/
 │  ├─ pom.xml, Dockerfile
 │  └─ src/main/
@@ -217,7 +218,7 @@ Two configurations in `SecurityConfig`. Spring uses the first one that matches t
 | Server memory | None (stateless) | Session (stateful) |
 | Not logged in | 401 | Redirect to `/login` |
 
-- Both use the same `users` table, roles and `BCryptPasswordEncoder`. Each controller has one `@Secured` role.
+- Both use the same `users` table, roles and `BCryptPasswordEncoder`. Every controller method for one role is protected by `@Secured`, on the class or on the method.
 - CORS allows only `http://localhost:4200`, and only on `/api/**`.
 - Limits for the report: CSRF is disabled (this affects the Thymeleaf part, where the browser sends the cookie automatically); the JWT is kept in `sessionStorage`, readable by a malicious script; a token stays valid for up to 1 hour even if the account is disabled or deleted.
 
@@ -257,7 +258,7 @@ Other rules:
 | Problem | Thymeleaf | REST (always JSON) |
 |---|---|---|
 | Invalid form or DTO (`@Valid`) | Messages in the form | 400 with a list of field errors |
-| `RegleMetierException` | Error page with the message | 400 |
+| `RegleMetierException` | Message in the form or at the top of the page | 400 with the message |
 | Not logged in | Redirect to `/login` | 401 |
 | `AccesInterditException` or wrong role | Error page | 403 |
 | `IntrouvableException` or unknown URL | Error page | 404 |
@@ -286,11 +287,11 @@ Other rules:
 3. `JwtTokenFilter` checks the token, then Spring checks the ETUDIANT role.
 4. `EtapeRESTController` calls `etapeService.declarerAvancement(5, pourcentage, commentaire, username)`.
 5. `EtapeServiceImpl` checks the owner and that the step is not validated; the repository saves.
-6. The controller returns an `EtapeDTO` as JSON, and Angular updates the page.
+6. The controller returns an `EtapeDTO` as JSON, and Angular opens the internship page, which reads the data again.
 
 ## 9. Build steps
 
-One branch per step, merged into `main` with `git merge --no-ff`. No Pull Requests.
+One branch per step, merged into `main` with `git merge --no-ff`. Only step 15 uses a Pull Request, merged by Ala on GitHub.
 
 | # | Step | Branch |
 |---|---|---|

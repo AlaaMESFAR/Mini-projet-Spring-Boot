@@ -7,7 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-// Exists only in the tests, until the real REST controllers are written
+// Exists only in the tests: simple endpoints to check the token, the role and the model
 @RestController
 public class ProtegeRESTController {
 

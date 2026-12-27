@@ -23,7 +23,7 @@ Full plan, API and business rules: [docs/PLAN.md](docs/PLAN.md). Read it before 
 ## Way of working
 
 - One step at a time. Stop after each step and wait for "next".
-- One branch per step: commit, merge into `main` with `git merge --no-ff`, then push `main` and the branch. No Pull Requests.
+- One branch per step: commit, merge into `main` with `git merge --no-ff`, then push `main` and the branch. Only step 15 uses a Pull Request, merged by the user on GitHub.
 - Before each commit, show `git status` and confirm that `.env` is not in the list.
 - Commit with the user's own Git identity. Ask before pushing. Never force push.
 

@@ -1,11 +1,8 @@
 package spring.stages.service;
 
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
@@ -39,11 +36,6 @@ public class StageServiceImpl implements IStageService {
         String filtre = "%" + motCle + "%";
         PageRequest demande = Pagination.creer(page, stageRepos.countBySujetLike(filtre), "sujet");
         return stageRepos.findBySujetLike(filtre, demande);
-    }
-
-    @Override
-    public List<Stage> listerTous() {
-        return stageRepos.findAll(Sort.by("sujet", "id"));
     }
 
     @Override

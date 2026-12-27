@@ -10,8 +10,6 @@ public interface IEtudiantService {
 
     Page<Etudiant> chercher(String motCle, int page);
 
-    List<Etudiant> listerTous();
-
     Etudiant trouver(Long id);
 
     // The role is always ETUDIANT: it is not a parameter, so no form can choose it
