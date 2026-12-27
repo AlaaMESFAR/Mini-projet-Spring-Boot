@@ -1,0 +1,80 @@
+classDiagram
+    direction LR
+    class EtudiantDTO {
+        -Long id
+        -String nom
+        -String prenom
+        -String email
+        -String username
+        -String password
+        -Long enseignantId
+        -String enseignantNom
+        -Long stageId
+        +depuis() versEntite()
+    }
+    class EnseignantDTO {
+        -Long id
+        -String nom
+        -String prenom
+        -String email
+        -String username
+        -String password
+        +depuis() versEntite()
+    }
+    class EntrepriseDTO {
+        -Long id
+        -String nom
+        -String adresse
+        -String email
+        -String telephone
+        +depuis() versEntite()
+    }
+    class StageDTO {
+        -Long id
+        -String sujet
+        -LocalDate dateDebut
+        -LocalDate dateFin
+        -Long etudiantId
+        -String etudiantNom
+        -Long entrepriseId
+        -String entrepriseNom
+        -String enseignantNom
+        -boolean termine
+        +depuis() versEntite()
+    }
+    class Etudiant {
+        <<Entity>>
+    }
+    class Enseignant {
+        <<Entity>>
+    }
+    class Entreprise {
+        <<Entity>>
+    }
+    class Stage {
+        <<Entity>>
+    }
+    class PageDTO~T~ {
+        -List~T~ content
+        -int page
+        -int totalPages
+    }
+    class AffectationDTO {
+        -Long enseignantId
+    }
+    class StatistiquesDTO {
+        -long total
+        -long enCours
+        -long termines
+        -List~LigneStatistiqueDTO~ parEntreprise
+        -List~LigneStatistiqueDTO~ parEnseignant
+    }
+    class LigneStatistiqueDTO {
+        -String nom
+        -long nombre
+    }
+    EtudiantDTO ..> Etudiant
+    EnseignantDTO ..> Enseignant
+    EntrepriseDTO ..> Entreprise
+    StageDTO ..> Stage
+    StatistiquesDTO o-- LigneStatistiqueDTO

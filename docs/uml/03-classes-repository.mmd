@@ -1,0 +1,82 @@
+classDiagram
+    direction LR
+    class JpaRepository~T, ID~ {
+        <<interface Spring Data>>
+        +findAll() List
+        +findById(id) Optional
+        +save(entite) T
+        +delete(entite) void
+    }
+    class UserRepository {
+        <<interface>>
+        T = User, ID = String
+    }
+    class RoleRepository {
+        <<interface>>
+        T = Role, ID = String
+    }
+    class EtudiantRepository {
+        <<interface>>
+        T = Etudiant, ID = Long
+        +findByNomLike(motCle, pageable) Page
+        +countByNomLike(motCle) long
+        +findByEnseignantUserUsername(username) List
+        +trouverSansStage() List
+        +existsByEnseignantId(enseignantId) boolean
+        +existsByEmailAndUserUsernameNot(email, username) boolean
+    }
+    class EnseignantRepository {
+        <<interface>>
+        T = Enseignant, ID = Long
+        +findByNomLike(motCle, pageable) Page
+        +countByNomLike(motCle) long
+        +compterEtudiantsParEnseignant() List
+        +existsByEmailAndUserUsernameNot(email, username) boolean
+    }
+    class EntrepriseRepository {
+        <<interface>>
+        T = Entreprise, ID = Long
+        +findByNomLike(motCle, pageable) Page
+        +countByNomLike(motCle) long
+        +compterStagesParEntreprise() List
+    }
+    class StageRepository {
+        <<interface>>
+        T = Stage, ID = Long
+        +findBySujetLike(motCle, pageable) Page
+        +countBySujetLike(motCle) long
+        +findByEtudiantUserUsername(username) Optional
+        +existsByEtudiantId(etudiantId) boolean
+        +existsByEntrepriseId(entrepriseId) boolean
+        +compterStagesTermines() long
+    }
+    class EtapeRepository {
+        <<interface>>
+        T = Etape, ID = Long
+        +findByStageIdOrderById(stageId) List
+    }
+    class ReunionRepository {
+        <<interface>>
+        T = Reunion, ID = Long
+        +findByStageIdOrderById(stageId) List
+    }
+    class ObservationRepository {
+        <<interface>>
+        T = Observation, ID = Long
+        +findByStageIdOrderById(stageId) List
+    }
+    class LivrableRepository {
+        <<interface>>
+        T = Livrable, ID = Long
+        +findByStageIdOrderById(stageId) List
+    }
+    JpaRepository <|-- UserRepository
+    JpaRepository <|-- RoleRepository
+    JpaRepository <|-- EtudiantRepository
+    JpaRepository <|-- EnseignantRepository
+    JpaRepository <|-- EntrepriseRepository
+    JpaRepository <|-- StageRepository
+    JpaRepository <|-- EtapeRepository
+    JpaRepository <|-- ReunionRepository
+    JpaRepository <|-- ObservationRepository
+    JpaRepository <|-- LivrableRepository

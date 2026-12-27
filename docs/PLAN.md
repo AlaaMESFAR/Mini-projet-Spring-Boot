@@ -33,9 +33,9 @@ Approved plan. References: `Mini-projet-Spring-Boot.pdf` (requirements) and the 
 
 **Deliverables**
 - [ ] D1. GitHub work with branches. Partly done: only step 15 uses a Pull Request, and Ala works alone instead of a team of three
-- [ ] D2. Report (15–20 pages) with commented UML diagrams
+- [ ] D2. Report (15–20 pages) with commented UML diagrams. Partly done: the [diagrams](uml/README.md) and the [outline](RAPPORT-PLAN.md) exist, the report is still to write
 - [ ] D3. Source code
-- [ ] D4. Video
+- [ ] D4. Video. The plan is in the [outline](RAPPORT-PLAN.md#3-plan-de-la-vidéo), the recording is still to do
 
 ## 2. Decisions
 
@@ -69,7 +69,7 @@ Where the ateliers differ:
 ```text
 mini-projet/
 ├─ docker-compose.yml, .env.example, README.md, CLAUDE.md
-├─ docs/                       PLAN.md, UML, report outline
+├─ docs/                       PLAN.md, API.md, RAPPORT-PLAN.md, uml/
 ├─ demo/                       donnees-demo.ps1: demo data, outside the application
 ├─ backend/
 │  ├─ pom.xml, Dockerfile

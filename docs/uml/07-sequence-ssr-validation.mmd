@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor E as Enseignant
+    participant N as Navigateur
+    participant C as Etape<br/>Controller
+    participant S as Etape<br/>ServiceImpl
+    participant T as Stage<br/>ServiceImpl
+    participant R as Etape<br/>Repository
+    participant V as Suivi<br/>Controller
+    E->>N: clique sur<br/>« Valider »
+    N->>C: POST<br/>/enseignant/etapes/valider<br/>id, stageId, cookie
+    Note over C: session et rôle<br/>déjà vérifiés par<br/>Spring Security
+    C->>S: valider<br/>(id, username)
+    S->>R: findById(id)
+    R-->>S: etape
+    S->>T: trouverPour<br/>Enseignant(...)
+    Note over T: vérifie que l'étudiant<br/>est suivi par cet enseignant
+    T-->>S: stage
+    Note over S: vérifie : pas encore validée<br/>et avancement à 100 %
+    alt règle respectée
+        S->>R: save(etape), validee = true
+        S-->>C: etape
+        Note over C: message « Étape validée »
+    else règle refusée
+        S-->>C: RegleMetier<br/>Exception
+        Note over C: message d'erreur
+    end
+    C-->>N: 302, redirection
+    N->>V: GET /enseignant/stages/detail?id=...
+    Note over V: relit le stage,<br/>Thymeleaf crée<br/>le HTML
+    V-->>N: 200, page HTML complète
+    N-->>E: affiche l'étape<br/>et le message

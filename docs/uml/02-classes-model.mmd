@@ -1,0 +1,71 @@
+classDiagram
+    direction TB
+    class Personne {
+        <<abstract>>
+        -Long id
+        -String nom
+        -String prenom
+        -String email
+    }
+    class Etudiant
+    class Enseignant
+    class User {
+        -String username
+        -String password
+        -boolean actived
+    }
+    class Role {
+        -String role
+        -String description
+    }
+    class Stage {
+        -Long id
+        -String sujet
+        -Date dateDebut
+        -Date dateFin
+        +isTermine() boolean
+    }
+    class Entreprise {
+        -Long id
+        -String nom
+        -String adresse
+        -String email
+        -String telephone
+    }
+    class Etape {
+        -Long id
+        -String libelle
+        -int pourcentage
+        -String commentaire
+        -boolean validee
+    }
+    class Reunion {
+        -Long id
+        -Date date
+        -String sujet
+        -String compteRendu
+    }
+    class Observation {
+        -Long id
+        -Date date
+        -String contenu
+        -String recommandation
+    }
+    class Livrable {
+        -Long id
+        -String titre
+        -String description
+        -String lien
+        -Date dateDepot
+    }
+    User "1" <-- "0..1" Personne
+    User "*" --> "*" Role
+    Personne <|-- Enseignant
+    Personne <|-- Etudiant
+    Enseignant "0..1" <-- "*" Etudiant
+    Etudiant "1" -- "0..1" Stage
+    Entreprise "1" <-- "*" Stage
+    Stage "1" *-- "*" Etape
+    Stage "1" *-- "*" Reunion
+    Stage "1" *-- "*" Observation
+    Stage "1" *-- "*" Livrable

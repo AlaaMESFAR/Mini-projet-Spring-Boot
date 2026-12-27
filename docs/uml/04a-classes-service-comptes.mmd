@@ -1,0 +1,96 @@
+classDiagram
+    direction LR
+    class IAuthService {
+        <<interface>>
+        +verifierLogin(username, motDePasse) User
+        +creerToken(user) String
+    }
+    class IUserService {
+        <<interface>>
+        +creerCompte(username, motDePasse, nomRole) User
+        +verifierEmailLibre(email, username) void
+        +creerRole(nomRole, description) void
+        +creerAdmin(username, motDePasse) void
+        +changerMotDePasse(user, motDePasse) void
+    }
+    class IEtudiantService {
+        <<interface>>
+        +chercher(motCle, page) Page
+        +trouver(id) Etudiant
+        +ajouter(donnees, username, motDePasse) Etudiant
+        +modifier(id, donnees, motDePasse) Etudiant
+        +supprimer(id) void
+        +affecterEnseignant(etudiantId, enseignantId) Etudiant
+        +listerSansStage() List
+        +listerPourEnseignant(username) List
+    }
+    class IEnseignantService {
+        <<interface>>
+        +chercher(motCle, page) Page
+        +listerTous() List
+        +trouver(id) Enseignant
+        +ajouter(donnees, username, motDePasse) Enseignant
+        +modifier(id, donnees, motDePasse) Enseignant
+        +supprimer(id) void
+    }
+    class IEntrepriseService {
+        <<interface>>
+        +chercher(motCle, page) Page
+        +listerTous() List
+        +trouver(id) Entreprise
+        +ajouter(donnees) Entreprise
+        +modifier(id, donnees) Entreprise
+        +supprimer(id) void
+    }
+    class IStatistiqueService {
+        <<interface>>
+        +compterStages() long
+        +compterStagesTermines() long
+        +compterStagesEnCours() long
+        +compterStagesParEntreprise() List
+        +compterEtudiantsParEnseignant() List
+    }
+    class AuthServiceImpl {
+        <<Service>>
+        -AuthenticationManager authenticationManager
+        -UserRepository userRepos
+        -JwtUtil jwtUtil
+    }
+    class UserServiceImpl {
+        <<Service>>
+        -UserRepository userRepos
+        -RoleRepository roleRepos
+        -EtudiantRepository etudiantRepos
+        -EnseignantRepository enseignantRepos
+        -PasswordEncoder passwordEncoder
+    }
+    class EtudiantServiceImpl {
+        <<Service>>
+        -EtudiantRepository etudiantRepos
+        -StageRepository stageRepos
+        -IUserService userService
+        -IEnseignantService enseignantService
+    }
+    class EnseignantServiceImpl {
+        <<Service>>
+        -EnseignantRepository enseignantRepos
+        -EtudiantRepository etudiantRepos
+        -IUserService userService
+    }
+    class EntrepriseServiceImpl {
+        <<Service>>
+        -EntrepriseRepository entrepriseRepos
+        -StageRepository stageRepos
+    }
+    class StatistiqueServiceImpl {
+        <<Service>>
+        -StageRepository stageRepos
+        -EntrepriseRepository entrepriseRepos
+        -EnseignantRepository enseignantRepos
+    }
+    AuthServiceImpl ..|> IAuthService
+    UserServiceImpl ..|> IUserService
+    EtudiantServiceImpl ..|> IEtudiantService
+    EnseignantServiceImpl ..|> IEnseignantService
+    EntrepriseServiceImpl ..|> IEntrepriseService
+    StatistiqueServiceImpl ..|> IStatistiqueService

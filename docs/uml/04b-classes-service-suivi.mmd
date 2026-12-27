@@ -1,0 +1,71 @@
+classDiagram
+    direction LR
+    class IStageService {
+        <<interface>>
+        +chercher(motCle, page) Page
+        +trouver(id) Stage
+        +ajouter(donnees, etudiantId, entrepriseId) Stage
+        +modifier(id, donnees, entrepriseId) Stage
+        +supprimer(id) void
+        +trouverPourEnseignant(id, username) Stage
+        +trouverPourEtudiant(username) Stage
+    }
+    class IEtapeService {
+        <<interface>>
+        +listerPourEtudiant(username) List
+        +listerPourEnseignant(stageId, username) List
+        +trouverModifiable(id, username) Etape
+        +declarerAvancement(id, pourcentage, commentaire, username) Etape
+        +valider(id, username) Etape
+    }
+    class ILivrableService {
+        <<interface>>
+        +listerPourEtudiant(username) List
+        +listerPourEnseignant(stageId, username) List
+        +ajouter(donnees, username) Livrable
+    }
+    class IReunionService {
+        <<interface>>
+        +listerPourEnseignant(stageId, username) List
+        +trouver(id, username) Reunion
+        +ajouter(stageId, donnees, username) Reunion
+        +modifier(id, donnees, username) Reunion
+        +supprimer(id, username) void
+    }
+    class IObservationService {
+        <<interface>>
+        +listerPourEtudiant(username) List
+        +listerPourEnseignant(stageId, username) List
+        +ajouter(stageId, donnees, username) Observation
+    }
+    class StageServiceImpl {
+        <<Service>>
+        -StageRepository stageRepos
+        -IEtudiantService etudiantService
+        -IEntrepriseService entrepriseService
+    }
+    class EtapeServiceImpl {
+        <<Service>>
+        -EtapeRepository etapeRepos
+        -IStageService stageService
+    }
+    class LivrableServiceImpl {
+        <<Service>>
+        -LivrableRepository livrableRepos
+        -IStageService stageService
+    }
+    class ReunionServiceImpl {
+        <<Service>>
+        -ReunionRepository reunionRepos
+        -IStageService stageService
+    }
+    class ObservationServiceImpl {
+        <<Service>>
+        -ObservationRepository observationRepos
+        -IStageService stageService
+    }
+    EtapeServiceImpl ..|> IEtapeService
+    LivrableServiceImpl ..|> ILivrableService
+    ReunionServiceImpl ..|> IReunionService
+    ObservationServiceImpl ..|> IObservationService
+    StageServiceImpl ..|> IStageService
