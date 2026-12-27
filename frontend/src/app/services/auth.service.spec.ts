@@ -45,6 +45,17 @@ describe('AuthService', () => {
     expect(TestBed.inject(AuthService).session()).toEqual(SESSION);
   });
 
+  it('treats a damaged session as "not logged in" and removes it', () => {
+    const abimees = ['pas du json', '{', '5', '{}', '{"token":"x"}', '{"token":"x","role":"CHEF"}'];
+    for (const valeur of abimees) {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({ providers: appConfig.providers });
+      sessionStorage.setItem('session', valeur);
+      expect(TestBed.inject(AuthService).session()).toBeNull();
+      expect(sessionStorage.length).toBe(0);
+    }
+  });
+
   it('forgets everything on logout', async () => {
     sessionStorage.setItem('session', JSON.stringify(SESSION));
     const auth = TestBed.inject(AuthService);

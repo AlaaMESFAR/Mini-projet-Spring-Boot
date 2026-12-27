@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-between mb-3">
+  <h3>Entreprises</h3>
+  <a class="btn btn-primary" routerLink="/admin/entreprises/ajouter">Ajouter une entreprise</a>
+</div>
+
+@if (message()) {
+  <div class="alert alert-success">{{ message() }}</div>
+}
+@if (erreur()) {
+  <div class="alert alert-danger">{{ erreur() }}</div>
+}
+
+<form class="row g-2 mb-3" [formGroup]="recherche" (ngSubmit)="chercher()">
+  <div class="col-auto">
+    <input
+      class="form-control"
+      type="text"
+      placeholder="Nom"
+      aria-label="Nom"
+      formControlName="motCle"
+    />
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-secondary" type="submit">Chercher</button>
+  </div>
+</form>
+
+@if (resultat(); as resultat) {
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Adresse</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (entreprise of resultat.content; track entreprise.id) {
+          <tr>
+            <td>{{ entreprise.nom }}</td>
+            <td>{{ entreprise.adresse }}</td>
+            <td>{{ entreprise.email }}</td>
+            <td>{{ entreprise.telephone }}</td>
+            <td class="text-nowrap">
+              <a
+                class="btn btn-sm btn-outline-primary me-1"
+                [routerLink]="['/admin/entreprises', entreprise.id, 'modifier']"
+                >Modifier</a
+              >
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                (click)="supprimer(entreprise)"
+              >
+                Supprimer
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (resultat.content.length === 0) {
+    <p>Aucune entreprise</p>
+  }
+  @if (resultat.totalPages > 1) {
+    <ul class="nav nav-pills">
+      @for (p of pages(); track p) {
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [class.active]="p === resultat.page"
+            [routerLink]="[]"
+            [queryParams]="{ page: p, motCle: motCle }"
+            >{{ p + 1 }}</a
+          >
+        </li>
+      }
+    </ul>
+  }
+} @else if (!erreur()) {
+  <p>Chargement...</p>
+}

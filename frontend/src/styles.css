@@ -1,4 +1,8 @@
 /* Same rules as mon_style.css in the Thymeleaf pages */
+.red {
+  color: red;
+}
+
 .spacer {
   margin-top: 40px;
 }

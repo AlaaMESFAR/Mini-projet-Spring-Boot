@@ -1,0 +1,35 @@
+<div class="card col-md-6 offset-md-3">
+  <div class="card-header">Affecter un enseignant</div>
+  <div class="card-body">
+    @if (erreur()) {
+      <div class="alert alert-danger">{{ erreur() }}</div>
+    }
+    @if (etudiant(); as etudiant) {
+      <form [formGroup]="formulaire" (ngSubmit)="enregistrer()">
+        <p>
+          Étudiant : <strong>{{ etudiant.prenom }} {{ etudiant.nom }}</strong>
+        </p>
+        <div class="mb-3">
+          <label class="form-label" for="enseignantId">Enseignant</label>
+          <select class="form-select" id="enseignantId" formControlName="enseignantId">
+            <option [ngValue]="null">Choisir un enseignant</option>
+            @for (enseignant of enseignants(); track enseignant.id) {
+              <option [ngValue]="enseignant.id">
+                {{ enseignant.prenom }} {{ enseignant.nom }}
+              </option>
+            }
+          </select>
+          <span class="red">{{ erreurDe('enseignantId') }}</span>
+        </div>
+        <button class="btn btn-primary me-1" type="submit" [disabled]="enCours()">
+          Enregistrer
+        </button>
+        <a class="btn btn-secondary" routerLink="/admin/etudiants">Annuler</a>
+      </form>
+    } @else if (erreur()) {
+      <a class="btn btn-secondary" routerLink="/admin/etudiants">Retour à la liste</a>
+    } @else {
+      <p>Chargement...</p>
+    }
+  </div>
+</div>

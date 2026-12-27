@@ -1,0 +1,63 @@
+<div class="card col-md-6 offset-md-3">
+  <div class="card-header">
+    {{ id === null ? 'Ajouter un enseignant' : 'Modifier un enseignant' }}
+  </div>
+  <div class="card-body">
+    @if (erreur()) {
+      <div class="alert alert-danger">{{ erreur() }}</div>
+    }
+    @if (pret()) {
+      <form [formGroup]="formulaire" (ngSubmit)="enregistrer()">
+        <div class="mb-3">
+          <label class="form-label" for="nom">Nom</label>
+          <input class="form-control" type="text" id="nom" formControlName="nom" />
+          <span class="red">{{ erreurDe('nom') }}</span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="prenom">Prénom</label>
+          <input class="form-control" type="text" id="prenom" formControlName="prenom" />
+          <span class="red">{{ erreurDe('prenom') }}</span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-control" type="text" id="email" formControlName="email" />
+          <span class="red">{{ erreurDe('email') }}</span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="username">{{
+            id === null ? "Nom d'utilisateur" : "Nom d'utilisateur (non modifiable)"
+          }}</label>
+          <input
+            class="form-control"
+            type="text"
+            id="username"
+            formControlName="username"
+            autocomplete="off"
+          />
+          <span class="red">{{ erreurDe('username') }}</span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">{{
+            id === null ? 'Mot de passe' : "Nouveau mot de passe (vide = garder l'ancien)"
+          }}</label>
+          <input
+            class="form-control"
+            type="password"
+            id="password"
+            formControlName="password"
+            autocomplete="new-password"
+          />
+          <span class="red">{{ erreurDe('password') }}</span>
+        </div>
+        <button class="btn btn-primary me-1" type="submit" [disabled]="enCours()">
+          Enregistrer
+        </button>
+        <a class="btn btn-secondary" routerLink="/admin/enseignants">Annuler</a>
+      </form>
+    } @else if (erreur()) {
+      <a class="btn btn-secondary" routerLink="/admin/enseignants">Retour à la liste</a>
+    } @else {
+      <p>Chargement...</p>
+    }
+  </div>
+</div>

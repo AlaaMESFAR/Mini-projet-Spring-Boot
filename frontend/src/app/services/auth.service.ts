@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 
 import { API_URL } from '../config';
-import { Login, Session } from '../models/auth';
+import { Login, ROLES, Session } from '../models/auth';
 
 export const LOGIN_URL = API_URL + '/auth/login';
 
@@ -48,8 +48,16 @@ export class AuthService {
   }
 
   private lireSession(): Session | null {
-    const texte = sessionStorage.getItem(CLE);
-    return texte ? JSON.parse(texte) : null;
+    try {
+      const session = JSON.parse(sessionStorage.getItem(CLE) ?? 'null');
+      if (session?.token && ROLES.includes(session.role)) {
+        return session;
+      }
+    } catch {
+      // Not JSON: treated below like any other damaged value
+    }
+    sessionStorage.removeItem(CLE);
+    return null;
   }
 
   private ouvrirSession(session: Session): void {
