@@ -68,6 +68,10 @@ public class SecurityConfig {
                     .and()
                 .authorizeHttpRequests()
                     .requestMatchers("/api/auth/login").permitAll()
+                    // Checked before the JSON is read. @Secured checks again on the controllers.
+                    .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                    .requestMatchers("/api/enseignant/**").hasRole("ENSEIGNANT")
+                    .requestMatchers("/api/etudiant/**").hasRole("ETUDIANT")
                     .anyRequest().authenticated()
                     .and()
                 .exceptionHandling()

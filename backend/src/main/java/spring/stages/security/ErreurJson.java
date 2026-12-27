@@ -8,6 +8,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.security.web.firewall.RequestRejectedException;
+import org.springframework.security.web.firewall.RequestRejectedHandler;
 import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -18,7 +20,7 @@ import spring.stages.dto.ErreurDTO;
 
 // The answers of Spring Security for the API: JSON, never a redirection to /login
 @Component
-public class ErreurJson implements AuthenticationEntryPoint, AccessDeniedHandler {
+public class ErreurJson implements AuthenticationEntryPoint, AccessDeniedHandler, RequestRejectedHandler {
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -35,6 +37,17 @@ public class ErreurJson implements AuthenticationEntryPoint, AccessDeniedHandler
     public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException e)
             throws IOException {
         ecrire(response, 403, "Accès interdit");
+    }
+
+    // A suspicious URL (// or ;) is refused before the filters: for a page, nothing changes
+    @Override
+    public void handle(HttpServletRequest request, HttpServletResponse response, RequestRejectedException e)
+            throws IOException {
+        if (request.getRequestURI().startsWith("/api/")) {
+            ecrire(response, 400, "Demande incorrecte");
+        } else {
+            response.sendError(400);
+        }
     }
 
     private void ecrire(HttpServletResponse response, int status, String message) throws IOException {

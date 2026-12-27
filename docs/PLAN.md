@@ -136,6 +136,8 @@ nginx returns `index.html` for unknown paths, so refreshing an Angular page such
 
 ## 4. REST API
 
+Final list with the roles and status codes: [API.md](API.md).
+
 **Public**
 
 | Method and URL | Receives → returns |
@@ -173,7 +175,7 @@ Status codes: 200 read and edit, 201 add, 204 delete, 400 invalid data or refuse
 
 | Method and URL | DTO |
 |---|---|
-| `GET /stage` | `StageDTO` |
+| `GET /stage` | `StageDTO`, or 404 if the student has no internship yet |
 | `GET /stage/etapes` | `EtapeDTO` list |
 | `PUT /etapes/{id}` | `EtapeDTO` (pourcentage, commentaire) |
 | `GET, POST /stage/livrables` | `LivrableDTO` |
@@ -258,8 +260,11 @@ Other rules:
 | Not logged in | Redirect to `/login` | 401 |
 | `AccesInterditException` or wrong role | Error page | 403 |
 | `IntrouvableException` or unknown URL | Error page | 404 |
+| Wrong method (`GET` instead of `POST`...) | Error page | 405 |
+| Body not declared as JSON | - | 415 |
 
-- `ErreurAdvice` applies only to the package `controller` (Thymeleaf). The REST `@RestControllerAdvice` will apply only to the package `rest`.
+- `ErreurAdvice` applies only to the package `controller` (Thymeleaf). `ErreurRESTAdvice` applies only to the package `rest`.
+- For an unknown `/api` URL or a wrong method, no controller is found: `ErreurURLAdvice` looks at the URL.
 - Errors outside the controllers, such as an unknown URL, use the same pages: Spring Boot finds them in `templates/error/`.
 - An API error never returns an HTML page. This includes 401 and 403 errors raised by Spring Security, and unknown `/api/**` URLs.
 - Angular shows the field errors in the form.
