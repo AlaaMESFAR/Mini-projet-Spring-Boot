@@ -36,6 +36,18 @@ public class AccesRESTAdminTest extends RESTTest {
         assertEquals(2, compter("Stage"));
     }
 
+    // The role is checked before the data
+    @Test
+    public void unMauvaisRoleDonne403MemeAvecDesDonneesInvalides() throws Exception {
+        for (String token : new String[] { token("triki", "secret"), token("sami", "secret") }) {
+            for (String corps : new String[] { "{}", "pas du json" }) {
+                verifierRefus(POST, "/api/admin/etudiants", corps, token);
+                verifierRefus(PUT, "/api/admin/stages/abc", corps, token);
+            }
+            verifierRefus(GET, "/api/admin/nimporte", null, token);
+        }
+    }
+
     private void verifierRessource(String base, String corps, String token) throws Exception {
         verifierRefus(GET, base, null, token);
         verifierRefus(POST, base, corps, token);

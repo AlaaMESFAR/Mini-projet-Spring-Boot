@@ -5,16 +5,18 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.ServletRequestBindingException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
@@ -33,55 +35,65 @@ public class ErreurRESTAdvice {
 
     // @Valid refused the DTO: one line for each wrong field
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ErreurDTO donneesInvalides(MethodArgumentNotValidException e) {
+    public ResponseEntity<ErreurDTO> donneesInvalides(MethodArgumentNotValidException e) {
         List<ErreurChampDTO> erreurs = new ArrayList<>();
         for (FieldError erreur : e.getBindingResult().getFieldErrors()) {
             erreurs.add(new ErreurChampDTO(erreur.getField(), erreur.getDefaultMessage()));
         }
-        return new ErreurDTO(400, "Données invalides", erreurs);
+        return repondre(new ErreurDTO(400, "Données invalides", erreurs));
     }
 
     // A body that is not correct JSON, or a parameter that cannot be read (page=abc)
     @ExceptionHandler({ HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
             ServletRequestBindingException.class })
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ErreurDTO demandeIncorrecte() {
-        return new ErreurDTO(400, "Demande incorrecte");
+    public ResponseEntity<ErreurDTO> demandeIncorrecte() {
+        return repondre(new ErreurDTO(400, "Demande incorrecte"));
+    }
+
+    // The body is not declared as JSON (text/plain, HTML form...)
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ErreurDTO> formatRefuse() {
+        return repondre(new ErreurDTO(415, "Les données doivent être envoyées en JSON"));
+    }
+
+    // The client does not accept JSON, the only format of this API
+    @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
+    public ResponseEntity<ErreurDTO> reponseNonAcceptee() {
+        return repondre(new ErreurDTO(406, "Cette API répond seulement en JSON"));
     }
 
     // A service refused: its message is written for the user
     @ExceptionHandler(RegleMetierException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ErreurDTO regleMetier(RegleMetierException e) {
-        return new ErreurDTO(400, e.getMessage());
+    public ResponseEntity<ErreurDTO> regleMetier(RegleMetierException e) {
+        return repondre(new ErreurDTO(400, e.getMessage()));
     }
 
     // Same message in every case: nobody can guess which usernames exist
     @ExceptionHandler({ BadCredentialsException.class, DisabledException.class })
-    @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    public ErreurDTO loginRefuse() {
-        return new ErreurDTO(401, "Nom d'utilisateur ou mot de passe incorrect");
+    public ResponseEntity<ErreurDTO> loginRefuse() {
+        return repondre(new ErreurDTO(401, "Nom d'utilisateur ou mot de passe incorrect"));
     }
 
     // The first exception comes from @Secured (wrong role), the second from our services
     @ExceptionHandler({ AccessDeniedException.class, AccesInterditException.class })
-    @ResponseStatus(HttpStatus.FORBIDDEN)
-    public ErreurDTO accesInterdit() {
-        return new ErreurDTO(403, "Accès interdit");
+    public ResponseEntity<ErreurDTO> accesInterdit() {
+        return repondre(new ErreurDTO(403, "Accès interdit"));
     }
 
     @ExceptionHandler(IntrouvableException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErreurDTO introuvable(IntrouvableException e) {
-        return new ErreurDTO(404, e.getMessage());
+    public ResponseEntity<ErreurDTO> introuvable(IntrouvableException e) {
+        return repondre(new ErreurDTO(404, e.getMessage()));
     }
 
     // Everything else is a real problem: details in the log, a simple message for the user
     @ExceptionHandler(Exception.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ErreurDTO erreurInterne(Exception e, HttpServletRequest request) {
+    public ResponseEntity<ErreurDTO> erreurInterne(Exception e, HttpServletRequest request) {
         log.error("Erreur interne sur {}", request.getRequestURI(), e);
-        return new ErreurDTO(500, "Erreur interne");
+        return repondre(new ErreurDTO(500, "Erreur interne"));
+    }
+
+    // JSON is imposed: without it, Spring could follow the "Accept: text/html" of a browser
+    static ResponseEntity<ErreurDTO> repondre(ErreurDTO erreur) {
+        return ResponseEntity.status(erreur.getStatus()).contentType(MediaType.APPLICATION_JSON).body(erreur);
     }
 }
