@@ -90,10 +90,11 @@ mini-projet/
    ├─ Dockerfile, nginx.conf
    └─ src/app/
       ├─ app.routes.ts, app.config.ts
+      ├─ config.ts             address of the API
       ├─ models/               TypeScript interfaces matching the DTOs
       ├─ services/             auth, admin, enseignant, etudiant
       ├─ security/             auth.interceptor.ts, auth.guard.ts
-      └─ pages/                login/, admin/, enseignant/, etudiant/
+      └─ pages/                login/, admin/, enseignant/, etudiant/, erreur/
 ```
 
 One shared service layer:
