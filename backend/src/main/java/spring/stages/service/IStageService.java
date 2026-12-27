@@ -1,7 +1,5 @@
 package spring.stages.service;
 
-import java.util.List;
-
 import org.springframework.data.domain.Page;
 
 import spring.stages.model.Stage;
@@ -10,8 +8,6 @@ public interface IStageService {
 
     // For the admin: no ownership check
     Page<Stage> chercher(String motCle, int page);
-
-    List<Stage> listerTous();
 
     Stage trouver(Long id);
 

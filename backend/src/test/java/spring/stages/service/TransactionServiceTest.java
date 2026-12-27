@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
+import spring.stages.exception.IntrouvableException;
 import spring.stages.exception.RegleMetierException;
 import spring.stages.model.Enseignant;
 import spring.stages.model.Entreprise;
@@ -66,7 +67,7 @@ public class TransactionServiceTest {
         etudiantService.supprimer(etudiantId);
         enseignantService.supprimer(enseignantId);
         entrepriseService.supprimer(entrepriseId);
-        assertEquals(0, stageService.listerTous().size());
+        assertThrows(IntrouvableException.class, () -> stageService.trouver(stageId));
     }
 
     // The name is changed first, then the password is refused: the name must come back

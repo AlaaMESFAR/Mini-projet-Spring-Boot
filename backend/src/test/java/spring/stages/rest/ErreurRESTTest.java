@@ -20,7 +20,7 @@ public class ErreurRESTTest extends ServiceTest {
     @Autowired
     private ErreurAdvice erreurAdvice;
 
-    // The page handler leaves the exception alone: the future REST handler will turn it into JSON
+    // The page handler leaves the exception alone: ErreurRESTAdvice turns it into JSON
     @Test
     public void lesControleursRestNeSontPasConcernes() {
         MockMvc rest = MockMvcBuilders.standaloneSetup(new FauxRESTController())
@@ -32,7 +32,7 @@ public class ErreurRESTTest extends ServiceTest {
         });
     }
 
-    // Takes the place of the future REST controllers, used only by this test
+    // Takes the place of a real REST controller, used only by this test
     @RestController
     static class FauxRESTController {
 

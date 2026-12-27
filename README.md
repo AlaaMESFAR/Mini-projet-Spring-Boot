@@ -91,6 +91,36 @@ npm.cmd start
 
 Log in with the username `admin` and your `ADMIN_PASSWORD`. The administrator then creates the accounts of the teachers and the students.
 
+## Demo data
+
+`demo/donnees-demo.ps1` creates 3 teachers, 8 students, 4 companies and 6 internships with the REST API. All the names are invented.
+
+The demo runs in a second Docker project, `stages-demo`, with its own volume `stages-demo_db_data`. The real data is in another volume, `mini-projet_db_data` if the folder is called `mini-projet`: the demo never opens it.
+
+**Start.** Stop the real application first, because both use the same ports:
+
+```powershell
+docker compose stop
+docker compose -p stages-demo up -d --build --wait
+powershell -ExecutionPolicy Bypass -File demo\donnees-demo.ps1
+```
+
+The script asks for the `ADMIN_PASSWORD` of `.env`, then for a new password, twice. This password is given to all the demo teachers and students. The script writes it nowhere, and refuses to run if the demo is not started or already contains data.
+
+**Reset**, to get an empty demo. Then do the start again:
+
+```powershell
+docker compose -p stages-demo down
+docker volume rm stages-demo_db_data
+```
+
+**Stop**, and go back to the real application:
+
+```powershell
+docker compose -p stages-demo stop
+docker compose up -d --wait
+```
+
 ## Run the tests
 
 The backend tests need MySQL (`docker compose up -d --wait db`). They use a separate database, `gestion_stages_test`.

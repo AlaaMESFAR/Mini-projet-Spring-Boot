@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
@@ -37,11 +36,6 @@ public class EtudiantServiceImpl implements IEtudiantService {
         String filtre = "%" + motCle + "%";
         PageRequest demande = Pagination.creer(page, etudiantRepos.countByNomLike(filtre), "nom");
         return etudiantRepos.findByNomLike(filtre, demande);
-    }
-
-    @Override
-    public List<Etudiant> listerTous() {
-        return etudiantRepos.findAll(Sort.by("nom", "id"));
     }
 
     @Override

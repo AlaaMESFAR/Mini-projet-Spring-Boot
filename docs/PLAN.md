@@ -32,7 +32,7 @@ Approved plan. References: `Mini-projet-Spring-Boot.pdf` (requirements) and the 
 - [x] T7. Docker and Docker Compose
 
 **Deliverables**
-- [ ] D1. GitHub work with branches. Partly done: the PDF also asks for Pull Requests and a team of three, but Ala works alone
+- [ ] D1. GitHub work with branches. Partly done: only step 15 uses a Pull Request, and Ala works alone instead of a team of three
 - [ ] D2. Report (15–20 pages) with commented UML diagrams
 - [ ] D3. Source code
 - [ ] D4. Video
@@ -70,6 +70,7 @@ Where the ateliers differ:
 mini-projet/
 ├─ docker-compose.yml, .env.example, README.md, CLAUDE.md
 ├─ docs/                       PLAN.md, UML, report outline
+├─ demo/                       donnees-demo.ps1: demo data, outside the application
 ├─ backend/
 │  ├─ pom.xml, Dockerfile
 │  └─ src/main/
@@ -290,7 +291,7 @@ Other rules:
 
 ## 9. Build steps
 
-One branch per step, merged into `main` with `git merge --no-ff`. No Pull Requests.
+One branch per step, merged into `main` with `git merge --no-ff`. Only step 15 uses a Pull Request, merged by Ala on GitHub.
 
 | # | Step | Branch |
 |---|---|---|

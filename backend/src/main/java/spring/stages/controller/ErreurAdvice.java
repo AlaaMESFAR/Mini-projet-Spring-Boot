@@ -17,7 +17,7 @@ import spring.stages.exception.AccesInterditException;
 import spring.stages.exception.IntrouvableException;
 import spring.stages.exception.RegleMetierException;
 
-// Error pages of the Thymeleaf controllers only: the REST controllers will be in another package
+// Error pages of the Thymeleaf controllers only: the REST controllers use ErreurRESTAdvice
 @ControllerAdvice(basePackages = "spring.stages.controller")
 public class ErreurAdvice {
 
