@@ -1,0 +1,98 @@
+<div class="d-flex justify-content-between mb-3">
+  <h3>Stages</h3>
+  <a class="btn btn-primary" routerLink="/admin/stages/ajouter">Ajouter un stage</a>
+</div>
+
+@if (message()) {
+  <div class="alert alert-success">{{ message() }}</div>
+}
+@if (erreur()) {
+  <div class="alert alert-danger">{{ erreur() }}</div>
+}
+
+<form class="row g-2 mb-3" [formGroup]="recherche" (ngSubmit)="chercher()">
+  <div class="col-auto">
+    <input
+      class="form-control"
+      type="text"
+      placeholder="Sujet"
+      aria-label="Sujet"
+      formControlName="motCle"
+    />
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-secondary" type="submit">Chercher</button>
+  </div>
+</form>
+
+@if (resultat(); as resultat) {
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Sujet</th>
+          <th>Étudiant</th>
+          <th>Entreprise</th>
+          <th>Enseignant</th>
+          <th>Début</th>
+          <th>Fin</th>
+          <th>État</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (stage of resultat.content; track stage.id) {
+          <tr>
+            <td>{{ stage.sujet }}</td>
+            <td>{{ stage.etudiantNom }}</td>
+            <td>{{ stage.entrepriseNom }}</td>
+            <td>{{ stage.enseignantNom ?? 'Non affecté' }}</td>
+            <td>{{ stage.dateDebut | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ stage.dateFin | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              @if (stage.termine) {
+                <span class="badge bg-success">Terminé</span>
+              } @else {
+                <span class="badge bg-secondary">En cours</span>
+              }
+            </td>
+            <td class="text-nowrap">
+              <a
+                class="btn btn-sm btn-outline-primary me-1"
+                [routerLink]="['/admin/stages', stage.id, 'modifier']"
+                >Modifier</a
+              >
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                (click)="supprimer(stage)"
+              >
+                Supprimer
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (resultat.content.length === 0) {
+    <p>Aucun stage</p>
+  }
+  @if (resultat.totalPages > 1) {
+    <ul class="nav nav-pills">
+      @for (p of pages(); track p) {
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [class.active]="p === resultat.page"
+            [routerLink]="[]"
+            [queryParams]="{ page: p, motCle: motCle }"
+            >{{ p + 1 }}</a
+          >
+        </li>
+      }
+    </ul>
+  }
+} @else if (!erreur()) {
+  <p>Chargement...</p>
+}

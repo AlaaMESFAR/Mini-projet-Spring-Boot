@@ -6,7 +6,7 @@ import { Role } from './models/auth';
 import { AuthService } from './services/auth.service';
 
 const LIENS: Record<Role, string[]> = {
-  ADMIN: ['Administration', 'Étudiants', 'Enseignants', 'Entreprises'],
+  ADMIN: ['Administration', 'Étudiants', 'Enseignants', 'Entreprises', 'Stages', 'Statistiques'],
   ENSEIGNANT: ['Espace enseignant'],
   ETUDIANT: ['Espace étudiant'],
 };

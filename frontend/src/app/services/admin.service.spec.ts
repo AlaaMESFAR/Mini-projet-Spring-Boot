@@ -9,6 +9,13 @@ import { AdminService } from './admin.service';
 describe('AdminService', () => {
   const personne = { nom: 'A', prenom: 'B', email: 'a@b.tn', username: 'a', password: 'x' };
   const societe = { nom: 'A', adresse: '', email: '', telephone: '' };
+  const stage = {
+    sujet: 'S',
+    dateDebut: '2027-02-01',
+    dateFin: '2027-06-30',
+    etudiantId: 1,
+    entrepriseId: 2,
+  };
   let admin: AdminService;
   let http: HttpTestingController;
 
@@ -48,6 +55,15 @@ describe('AdminService', () => {
     verifier(admin.ajouterEnseignant(personne), 'POST', '/enseignants', personne);
     verifier(admin.modifierEnseignant(5, personne), 'PUT', '/enseignants/5', personne);
     verifier(admin.supprimerEnseignant(5), 'DELETE', '/enseignants/5');
+
+    verifier(admin.listerStages('0', 'web'), 'GET', '/stages?page=0&motCle=web');
+    verifier(admin.trouverStage(5), 'GET', '/stages/5');
+    verifier(admin.ajouterStage(stage), 'POST', '/stages', stage);
+    verifier(admin.modifierStage(5, stage), 'PUT', '/stages/5', stage);
+    verifier(admin.supprimerStage(5), 'DELETE', '/stages/5');
+    verifier(admin.listerEtudiantsSansStage(), 'GET', '/etudiants/sans-stage');
+    verifier(admin.listerToutesLesEntreprises(), 'GET', '/entreprises/tous');
+    verifier(admin.lireStatistiques(), 'GET', '/statistiques');
 
     verifier(admin.listerEntreprises('0', ''), 'GET', '/entreprises?page=0&motCle=');
     verifier(admin.trouverEntreprise(5), 'GET', '/entreprises/5');

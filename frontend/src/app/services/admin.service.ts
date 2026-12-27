@@ -10,6 +10,9 @@ import {
   Etudiant,
   Page,
   PersonneSaisie,
+  Stage,
+  StageSaisie,
+  Statistiques,
 } from '../models/admin';
 
 const URL = API_URL + '/admin';
@@ -39,6 +42,11 @@ export class AdminService {
 
   supprimerEtudiant(id: number): Observable<void> {
     return this.http.delete<void>(URL + '/etudiants/' + id);
+  }
+
+  // For the <select> of the internship form
+  listerEtudiantsSansStage(): Observable<Etudiant[]> {
+    return this.http.get<Etudiant[]>(URL + '/etudiants/sans-stage');
   }
 
   affecterEnseignant(etudiantId: number, enseignantId: number): Observable<Etudiant> {
@@ -94,5 +102,38 @@ export class AdminService {
 
   supprimerEntreprise(id: number): Observable<void> {
     return this.http.delete<void>(URL + '/entreprises/' + id);
+  }
+
+  // The full list, for the <select>
+  listerToutesLesEntreprises(): Observable<Entreprise[]> {
+    return this.http.get<Entreprise[]>(URL + '/entreprises/tous');
+  }
+
+  // Internships
+
+  listerStages(page: string, motCle: string): Observable<Page<Stage>> {
+    return this.http.get<Page<Stage>>(URL + '/stages', { params: { page, motCle } });
+  }
+
+  trouverStage(id: number): Observable<Stage> {
+    return this.http.get<Stage>(URL + '/stages/' + id);
+  }
+
+  ajouterStage(donnees: StageSaisie): Observable<Stage> {
+    return this.http.post<Stage>(URL + '/stages', donnees);
+  }
+
+  modifierStage(id: number, donnees: StageSaisie): Observable<Stage> {
+    return this.http.put<Stage>(URL + '/stages/' + id, donnees);
+  }
+
+  supprimerStage(id: number): Observable<void> {
+    return this.http.delete<void>(URL + '/stages/' + id);
+  }
+
+  // Statistics
+
+  lireStatistiques(): Observable<Statistiques> {
+    return this.http.get<Statistiques>(URL + '/statistiques');
   }
 }

@@ -1,0 +1,90 @@
+@if (pret() && manqueEtudiant()) {
+  <div class="alert alert-warning">Aucun étudiant sans stage : ajoutez d'abord un étudiant.</div>
+}
+@if (pret() && manqueEntreprise()) {
+  <div class="alert alert-warning">Aucune entreprise : ajoutez d'abord une entreprise.</div>
+}
+
+@if (!pret() || (!manqueEtudiant() && !manqueEntreprise())) {
+  <div class="card col-md-6 offset-md-3">
+    <div class="card-header">{{ id === null ? 'Ajouter un stage' : 'Modifier un stage' }}</div>
+    <div class="card-body">
+      @if (erreur()) {
+        <div class="alert alert-danger">{{ erreur() }}</div>
+      }
+      @if (pret()) {
+        <form [formGroup]="formulaire" (ngSubmit)="enregistrer()">
+          @if (id !== null) {
+            <div class="mb-3">
+              <label class="form-label" for="etudiant">Étudiant (non modifiable)</label>
+              <input
+                class="form-control"
+                type="text"
+                id="etudiant"
+                [value]="etudiantNom()"
+                disabled
+              />
+            </div>
+          }
+          <div class="mb-3">
+            <label class="form-label" for="sujet">Sujet</label>
+            <input class="form-control" type="text" id="sujet" formControlName="sujet" />
+            <span class="red">{{ erreurDe('sujet') }}</span>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="dateDebut">Date de début</label>
+            <input
+              class="form-control"
+              type="date"
+              max="9999-12-31"
+              id="dateDebut"
+              formControlName="dateDebut"
+            />
+            <span class="red">{{ erreurDe('dateDebut') }}</span>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="dateFin">Date de fin</label>
+            <input
+              class="form-control"
+              type="date"
+              max="9999-12-31"
+              id="dateFin"
+              formControlName="dateFin"
+            />
+            <span class="red">{{ erreurDe('dateFin') }}</span>
+          </div>
+          @if (id === null) {
+            <div class="mb-3">
+              <label class="form-label" for="etudiantId">Étudiant</label>
+              <select class="form-select" id="etudiantId" formControlName="etudiantId">
+                <option [ngValue]="null">Choisir un étudiant</option>
+                @for (choix of etudiants(); track choix.id) {
+                  <option [ngValue]="choix.id">{{ choix.prenom }} {{ choix.nom }}</option>
+                }
+              </select>
+              <span class="red">{{ erreurDe('etudiantId') }}</span>
+            </div>
+          }
+          <div class="mb-3">
+            <label class="form-label" for="entrepriseId">Entreprise</label>
+            <select class="form-select" id="entrepriseId" formControlName="entrepriseId">
+              <option [ngValue]="null">Choisir une entreprise</option>
+              @for (choix of entreprises(); track choix.id) {
+                <option [ngValue]="choix.id">{{ choix.nom }}</option>
+              }
+            </select>
+            <span class="red">{{ erreurDe('entrepriseId') }}</span>
+          </div>
+          <button class="btn btn-primary me-1" type="submit" [disabled]="enCours()">
+            Enregistrer
+          </button>
+          <a class="btn btn-secondary" routerLink="/admin/stages">Annuler</a>
+        </form>
+      } @else if (erreur()) {
+        <a class="btn btn-secondary" routerLink="/admin/stages">Retour à la liste</a>
+      } @else {
+        <p>Chargement...</p>
+      }
+    </div>
+  </div>
+}

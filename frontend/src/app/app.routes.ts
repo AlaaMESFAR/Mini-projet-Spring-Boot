@@ -5,6 +5,9 @@ import { AccueilAdminComponent } from './pages/admin/accueil-admin.component';
 import { AffectationComponent } from './pages/admin/etudiants/affectation.component';
 import { EtudiantFormComponent } from './pages/admin/etudiants/etudiant-form.component';
 import { EtudiantsComponent } from './pages/admin/etudiants/etudiants.component';
+import { StageFormComponent } from './pages/admin/stages/stage-form.component';
+import { StagesComponent } from './pages/admin/stages/stages.component';
+import { StatistiquesComponent } from './pages/admin/statistiques/statistiques.component';
 import { EnseignantFormComponent } from './pages/admin/enseignants/enseignant-form.component';
 import { EnseignantsComponent } from './pages/admin/enseignants/enseignants.component';
 import { EntrepriseFormComponent } from './pages/admin/entreprises/entreprise-form.component';
@@ -60,6 +63,10 @@ export const routes: Routes = [
         component: EntrepriseFormComponent,
         title: 'Modifier une entreprise',
       },
+      { path: 'stages', component: StagesComponent, title: 'Stages' },
+      { path: 'stages/ajouter', component: StageFormComponent, title: 'Ajouter un stage' },
+      { path: 'stages/:id/modifier', component: StageFormComponent, title: 'Modifier un stage' },
+      { path: 'statistiques', component: StatistiquesComponent, title: 'Statistiques' },
     ],
   },
   {

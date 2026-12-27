@@ -41,3 +41,41 @@ export interface PersonneSaisie {
 
 // What the company form sends
 export type EntrepriseSaisie = Omit<Entreprise, 'id'>;
+
+// StageDTO. A date is the text "2027-02-01": never a Date object, so no time zone can move it.
+export interface Stage {
+  id: number;
+  sujet: string;
+  dateDebut: string;
+  dateFin: string;
+  etudiantId: number;
+  etudiantNom: string;
+  entrepriseId: number;
+  entrepriseNom: string;
+  enseignantNom: string | null;
+  termine: boolean;
+}
+
+// What the internship form sends
+export interface StageSaisie {
+  sujet: string;
+  dateDebut: string;
+  dateFin: string;
+  etudiantId: number | null;
+  entrepriseId: number | null;
+}
+
+// LigneStatistiqueDTO
+export interface LigneStatistique {
+  nom: string;
+  nombre: number;
+}
+
+// StatistiquesDTO
+export interface Statistiques {
+  total: number;
+  enCours: number;
+  termines: number;
+  parEntreprise: LigneStatistique[];
+  parEnseignant: LigneStatistique[];
+}
