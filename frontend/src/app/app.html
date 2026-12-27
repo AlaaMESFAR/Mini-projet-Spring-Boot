@@ -1,0 +1,40 @@
+@if (session(); as session) {
+  <header>
+    <nav class="navbar navbar-expand bg-light border-bottom">
+      <div class="container-fluid">
+        <span class="navbar-brand">Gestion des stages</span>
+        <ul class="navbar-nav flex-wrap me-auto">
+          @switch (session.role) {
+            @case ('ADMIN') {
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/admin/accueil">Administration</a>
+              </li>
+            }
+            @case ('ENSEIGNANT') {
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/enseignant/accueil">Espace enseignant</a>
+              </li>
+            }
+            @case ('ETUDIANT') {
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/etudiant/accueil">Espace étudiant</a>
+              </li>
+            }
+          }
+        </ul>
+        <span class="navbar-text me-3">{{ session.username }}</span>
+        <button type="button" class="btn btn-link nav-link" (click)="quitter()">Déconnexion</button>
+      </div>
+    </nav>
+  </header>
+
+  <footer class="fixed-bottom bg-light border-top p-2">
+    <div class="container">
+      <small>Gestion des stages et du suivi des étudiants</small>
+    </div>
+  </footer>
+}
+
+<main class="container spacer">
+  <router-outlet />
+</main>

@@ -1,0 +1,9 @@
+/* Same rules as mon_style.css in the Thymeleaf pages */
+.spacer {
+  margin-top: 40px;
+}
+
+/* Keeps space for the fixed footer */
+body {
+  padding-bottom: 70px;
+}

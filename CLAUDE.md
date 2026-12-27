@@ -32,3 +32,4 @@ Full plan, API and business rules: [docs/PLAN.md](docs/PLAN.md). Read it before 
 - Start MySQL, from the project root: `docker compose up -d --wait`
 - Test, from `backend/`: `.\mvnw.cmd test`
 - Run, from `backend/`: `.\mvnw.cmd spring-boot:run`
+- Angular, from `frontend/`: `npm.cmd ci` (first time), `npm.cmd start`, `npm.cmd test -- --watch=false`, `npm.cmd run build`
