@@ -1,0 +1,149 @@
+@if (message()) {
+  <div class="alert alert-success">{{ message() }}</div>
+}
+@if (erreur()) {
+  <div class="alert alert-danger">{{ erreur() }}</div>
+}
+@if (stage(); as stage) {
+  <h3 class="mb-3">Mon stage</h3>
+  <div class="card mb-4">
+    <div class="card-header">Informations</div>
+    <dl class="card-body row mb-0">
+      <dt class="col-sm-3">Sujet</dt>
+      <dd class="col-sm-9">{{ stage.sujet }}</dd>
+      <dt class="col-sm-3">Entreprise</dt>
+      <dd class="col-sm-9">{{ stage.entrepriseNom }}</dd>
+      <dt class="col-sm-3">Enseignant</dt>
+      <dd class="col-sm-9">{{ stage.enseignantNom ?? 'Non affecté' }}</dd>
+      <dt class="col-sm-3">Début</dt>
+      <dd class="col-sm-9">{{ stage.dateDebut | date: 'dd/MM/yyyy' }}</dd>
+      <dt class="col-sm-3">Fin</dt>
+      <dd class="col-sm-9">{{ stage.dateFin | date: 'dd/MM/yyyy' }}</dd>
+      <dt class="col-sm-3">État</dt>
+      <dd class="col-sm-9">
+        @if (stage.termine) {
+          <span class="badge bg-success">Terminé</span>
+        } @else {
+          <span class="badge bg-secondary">En cours</span>
+        }
+      </dd>
+    </dl>
+  </div>
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">Étapes</div>
+    @if (etapes().length === 0) {
+      <div class="card-body">Aucune étape.</div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Étape</th>
+              <th>Avancement</th>
+              <th>Commentaire</th>
+              <th>État</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (etape of etapes(); track etape.id) {
+              <tr>
+                <td>{{ etape.libelle }}</td>
+                <td>{{ etape.pourcentage }} %</td>
+                <td>{{ etape.commentaire }}</td>
+                <td>
+                  @if (etape.validee) {
+                    <span class="badge bg-success">Validée</span>
+                  } @else {
+                    <span class="badge bg-secondary">Non validée</span>
+                  }
+                </td>
+                <td>
+                  @if (!etape.validee) {
+                    <a
+                      class="btn btn-outline-primary btn-sm text-nowrap"
+                      [routerLink]="['etapes', etape.id]"
+                      >Déclarer</a
+                    >
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      Livrables<a class="btn btn-primary btn-sm" routerLink="livrables/ajouter"
+        >Déposer un livrable</a
+      >
+    </div>
+    @if (livrables().length === 0) {
+      <div class="card-body">Aucun livrable.</div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Description</th>
+              <th>Lien</th>
+              <th>Déposé le</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (livrable of livrables(); track livrable.id) {
+              <tr>
+                <td>{{ livrable.titre }}</td>
+                <td>{{ livrable.description }}</td>
+                <td>
+                  @if (livrable.lien) {
+                    <a [href]="livrable.lien" target="_blank" rel="noopener noreferrer"
+                      >Ouvrir le lien</a
+                    >
+                  }
+                </td>
+                <td>{{ livrable.dateDepot | date: 'dd/MM/yyyy' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      Observations de l'enseignant
+    </div>
+    @if (observations().length === 0) {
+      <div class="card-body">Aucune observation.</div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Observation</th>
+              <th>Recommandation</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (observation of observations(); track observation.id) {
+              <tr>
+                <td>{{ observation.date | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ observation.contenu }}</td>
+                <td>{{ observation.recommandation }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+} @else if (sansStage()) {
+  <div class="alert alert-info">{{ sansStage() }}</div>
+} @else if (!erreur()) {
+  <p>Chargement...</p>
+}

@@ -1,0 +1,196 @@
+@if (message()) {
+  <div class="alert alert-success">{{ message() }}</div>
+}
+@if (erreur()) {
+  <div class="alert alert-danger">{{ erreur() }}</div>
+}
+@if (stage(); as stage) {
+  <h3 class="mb-3">{{ stage.sujet }}</h3>
+  <div class="card mb-4">
+    <div class="card-header">Informations</div>
+    <dl class="card-body row mb-0">
+      <dt class="col-sm-3">Étudiant</dt>
+      <dd class="col-sm-9">{{ stage.etudiantNom }}</dd>
+      <dt class="col-sm-3">Entreprise</dt>
+      <dd class="col-sm-9">{{ stage.entrepriseNom }}</dd>
+      <dt class="col-sm-3">Début</dt>
+      <dd class="col-sm-9">{{ stage.dateDebut | date: 'dd/MM/yyyy' }}</dd>
+      <dt class="col-sm-3">Fin</dt>
+      <dd class="col-sm-9">{{ stage.dateFin | date: 'dd/MM/yyyy' }}</dd>
+      <dt class="col-sm-3">État</dt>
+      <dd class="col-sm-9">
+        @if (stage.termine) {
+          <span class="badge bg-success">Terminé</span>
+        } @else {
+          <span class="badge bg-secondary">En cours</span>
+        }
+      </dd>
+    </dl>
+  </div>
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">Étapes</div>
+    @if (etapes().length === 0) {
+      <div class="card-body">Aucune étape.</div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Étape</th>
+              <th>Avancement</th>
+              <th>Commentaire</th>
+              <th>État</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (etape of etapes(); track etape.id) {
+              <tr>
+                <td>{{ etape.libelle }}</td>
+                <td>{{ etape.pourcentage }} %</td>
+                <td>{{ etape.commentaire }}</td>
+                <td>
+                  @if (etape.validee) {
+                    <span class="badge bg-success">Validée</span>
+                  } @else {
+                    <span class="badge bg-secondary">Non validée</span>
+                  }
+                </td>
+                <td>
+                  @if (etape.pourcentage === 100 && !etape.validee) {
+                    <button
+                      type="button"
+                      class="btn btn-success btn-sm"
+                      [disabled]="enCours()"
+                      (click)="valider(etape)"
+                    >
+                      Valider
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">Livrables</div>
+    @if (livrables().length === 0) {
+      <div class="card-body">Aucun livrable.</div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Description</th>
+              <th>Lien</th>
+              <th>Déposé le</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (livrable of livrables(); track livrable.id) {
+              <tr>
+                <td>{{ livrable.titre }}</td>
+                <td>{{ livrable.description }}</td>
+                <td>
+                  @if (livrable.lien) {
+                    <a [href]="livrable.lien" target="_blank" rel="noopener noreferrer"
+                      >Ouvrir le lien</a
+                    >
+                  }
+                </td>
+                <td>{{ livrable.dateDepot | date: 'dd/MM/yyyy' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      Réunions<a class="btn btn-primary btn-sm" routerLink="reunions/ajouter"
+        >Ajouter une réunion</a
+      >
+    </div>
+    @if (reunions().length === 0) {
+      <div class="card-body">Aucune réunion.</div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Sujet</th>
+              <th>Compte rendu</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (reunion of reunions(); track reunion.id) {
+              <tr>
+                <td>{{ reunion.date | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ reunion.sujet }}</td>
+                <td>{{ reunion.compteRendu }}</td>
+                <td class="text-nowrap">
+                  <a
+                    class="btn btn-outline-primary btn-sm me-1"
+                    [routerLink]="['reunions', reunion.id, 'modifier']"
+                    >Modifier</a
+                  >
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm"
+                    [disabled]="enCours()"
+                    (click)="supprimer(reunion)"
+                  >
+                    Supprimer
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      Observations et recommandations<a
+        class="btn btn-primary btn-sm"
+        routerLink="observations/ajouter"
+        >Ajouter une observation</a
+      >
+    </div>
+    @if (observations().length === 0) {
+      <div class="card-body">Aucune observation.</div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Observation</th>
+              <th>Recommandation</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (observation of observations(); track observation.id) {
+              <tr>
+                <td>{{ observation.date | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ observation.contenu }}</td>
+                <td>{{ observation.recommandation }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+  <a class="btn btn-secondary" routerLink="/enseignant/etudiants">Retour à mes étudiants</a>
+} @else if (!erreur()) {
+  <p>Chargement...</p>
+}

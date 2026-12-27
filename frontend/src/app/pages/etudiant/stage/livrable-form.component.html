@@ -1,0 +1,32 @@
+<div class="card col-md-6 offset-md-3">
+  <div class="card-header">Déposer un livrable</div>
+  <div class="card-body">
+    @if (erreur()) {
+      <div class="alert alert-danger">{{ erreur() }}</div>
+    }
+    <form [formGroup]="formulaire" (ngSubmit)="enregistrer()">
+      <div class="mb-3">
+        <label class="form-label" for="titre">Titre</label>
+        <input class="form-control" type="text" id="titre" formControlName="titre" />
+        <span class="red">{{ erreurDe('titre') }}</span>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="description">Description</label>
+        <textarea
+          class="form-control"
+          rows="3"
+          id="description"
+          formControlName="description"
+        ></textarea>
+        <span class="red">{{ erreurDe('description') }}</span>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="lien">Lien (https://...)</label>
+        <input class="form-control" type="text" id="lien" formControlName="lien" />
+        <span class="red">{{ erreurDe('lien') }}</span>
+      </div>
+      <button class="btn btn-primary me-1" type="submit" [disabled]="enCours()">Enregistrer</button>
+      <a class="btn btn-secondary" routerLink="/etudiant/stage">Annuler</a>
+    </form>
+  </div>
+</div>

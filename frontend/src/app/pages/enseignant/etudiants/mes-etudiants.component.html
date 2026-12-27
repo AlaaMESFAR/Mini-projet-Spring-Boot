@@ -1,0 +1,53 @@
+<h3 class="mb-3">Mes étudiants</h3>
+@if (erreur()) {
+  <div class="alert alert-danger">{{ erreur() }}</div>
+}
+@if (lignes(); as lignes) {
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Étudiant</th>
+          <th>Email</th>
+          <th>Stage</th>
+          <th>État</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ligne of lignes; track ligne.etudiant.id) {
+          <tr>
+            <td>{{ ligne.etudiant.prenom }} {{ ligne.etudiant.nom }}</td>
+            <td>{{ ligne.etudiant.email }}</td>
+            @if (ligne.stage; as stage) {
+              <td>{{ stage.sujet }}</td>
+              <td>
+                @if (stage.termine) {
+                  <span class="badge bg-success">Terminé</span>
+                } @else {
+                  <span class="badge bg-secondary">En cours</span>
+                }
+              </td>
+              <td>
+                <a
+                  class="btn btn-outline-primary btn-sm"
+                  [routerLink]="['/enseignant/stages', stage.id]"
+                  >Voir le stage</a
+                >
+              </td>
+            } @else {
+              <td>Pas de stage</td>
+              <td></td>
+              <td></td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (lignes.length === 0) {
+    <p>Aucun étudiant ne vous est affecté.</p>
+  }
+} @else if (!erreur()) {
+  <p>Chargement...</p>
+}
