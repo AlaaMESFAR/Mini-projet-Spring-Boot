@@ -1,0 +1,5 @@
+# Only pom.xml and src are useful in the image
+.env
+.idea
+.mvn
+target

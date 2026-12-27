@@ -29,7 +29,9 @@ Full plan, API and business rules: [docs/PLAN.md](docs/PLAN.md). Read it before 
 
 ## Commands
 
-- Start MySQL, from the project root: `docker compose up -d --wait`
+- Start everything in Docker, from the project root: `docker compose up -d --build --wait`
+- Start MySQL only, from the project root: `docker compose up -d --wait db`
+- Never run `docker compose down -v`: it deletes the data
 - Test, from `backend/`: `.\mvnw.cmd test`
 - Run, from `backend/`: `.\mvnw.cmd spring-boot:run`
 - Angular, from `frontend/`: `npm.cmd ci` (first time), `npm.cmd start`, `npm.cmd test -- --watch=false`, `npm.cmd run build`

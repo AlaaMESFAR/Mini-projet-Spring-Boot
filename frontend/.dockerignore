@@ -1,0 +1,5 @@
+# Installed and built again inside Docker
+.env
+.angular
+node_modules
+dist
